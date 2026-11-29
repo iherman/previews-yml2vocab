@@ -4,7 +4,7 @@ This is a setup for the VC, DID, and PM Working Groups. Those WGs use the [yml2v
 
 -   [Verifiable Credentials v2.1, branch: `main`](./vcdm/)
 -   [Data Integrity 1.1, branch: `vocabulary-with-mermaid`](./di/)
--   [Recognizable Entities v1.0 branch: `vocabulary-mermaid-diagram-generated`](./re/)
+-   [Recognizable Entities v1.0 branch: `main`](./re/)
 -   [Security Vocabulary v2.0 branch: `main`](./di/)
 -   [Bitstring Status List v1.0, branch: `add-TBSLE-to-vocabulary`](./sl/)
 -   [Forgery Defense v1.0, branch: `set-up-a-vocabulary`](./fd/)

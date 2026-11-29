@@ -21,6 +21,13 @@ classDiagram
     }
     class RecognizedEntity {
         registration : URL
+        legalName
+        image : URL
+        url : URL
+        sameAs : URL
+        description
+        digestMultibase : multibase
+        name
     }
     class RecognizedAction {
         action : string
@@ -34,14 +41,22 @@ classDiagram
         url : URL
         sameAs : URL
         description
-        digestMultibase
+        digestMultibase : multibase
         validFrom : dateTime
         validUntil : dateTime
         name
-        issuer
-        credentialSubject
+        issuer : URL
+        credentialSubject : URL
     }
-    class RecognizedIssuer {}
+    class RecognizedIssuer {
+        legalName
+        image : URL
+        url : URL
+        sameAs : URL
+        description
+        digestMultibase : multibase
+        name
+    }
     class CredentialValidator {}
     class ExternalEntityList {}
 

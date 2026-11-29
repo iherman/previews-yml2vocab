@@ -11,6 +11,25 @@
                 "language": "@language",
                 "direction": "@direction",
                 "id": "@id",
+                "legalName": "https://schema.org/legalName",
+                "image": {
+                    "@id": "https://schema.org/image",
+                    "@type": "@id"
+                },
+                "url": {
+                    "@id": "https://schema.org/url",
+                    "@type": "@id"
+                },
+                "sameAs": {
+                    "@id": "https://schema.org/sameAs",
+                    "@type": "@id"
+                },
+                "description": "https://schema.org/description",
+                "digestMultibase": {
+                    "@id": "https://w3id.org/security#digestMultibase",
+                    "@type": "https://w3id.org/security#multibase"
+                },
+                "name": "https://schema.org/name",
                 "recognizedTo": {
                     "@id": "https://www.w3.org/ns/credentials/recognized-entities#recognizedTo",
                     "@type": "@id"
@@ -75,7 +94,10 @@
                     "@type": "@id"
                 },
                 "description": "https://schema.org/description",
-                "digestMultibase": "https://w3id.org/security#digestMultibase",
+                "digestMultibase": {
+                    "@id": "https://w3id.org/security#digestMultibase",
+                    "@type": "https://w3id.org/security#multibase"
+                },
                 "validFrom": {
                     "@id": "https://www.w3.org/2018/credentials#validFrom",
                     "@type": "http://www.w3.org/2001/XMLSchema#dateTime"
@@ -85,8 +107,14 @@
                     "@type": "http://www.w3.org/2001/XMLSchema#dateTime"
                 },
                 "name": "https://schema.org/name",
-                "issuer": "https://www.w3.org/2018/credentials#issuer",
-                "credentialSubject": "https://www.w3.org/2018/credentials#credentialSubject"
+                "issuer": {
+                    "@id": "https://www.w3.org/2018/credentials#issuer",
+                    "@type": "@id"
+                },
+                "credentialSubject": {
+                    "@id": "https://www.w3.org/2018/credentials#credentialSubject",
+                    "@type": "@id"
+                }
             }
         },
         "RecognizedIssuer": {
@@ -96,6 +124,25 @@
                 "language": "@language",
                 "direction": "@direction",
                 "id": "@id",
+                "legalName": "https://schema.org/legalName",
+                "image": {
+                    "@id": "https://schema.org/image",
+                    "@type": "@id"
+                },
+                "url": {
+                    "@id": "https://schema.org/url",
+                    "@type": "@id"
+                },
+                "sameAs": {
+                    "@id": "https://schema.org/sameAs",
+                    "@type": "@id"
+                },
+                "description": "https://schema.org/description",
+                "digestMultibase": {
+                    "@id": "https://w3id.org/security#digestMultibase",
+                    "@type": "https://w3id.org/security#multibase"
+                },
+                "name": "https://schema.org/name",
                 "recognizedIn": {
                     "@id": "https://www.w3.org/ns/credentials/recognized-entities#recognizedIn",
                     "@type": "@id"
@@ -103,6 +150,7 @@
             }
         },
         "CredentialValidator": "https://www.w3.org/ns/credentials/recognized-entities#CredentialValidator",
-        "ExternalEntityList": "https://www.w3.org/ns/credentials/recognized-entities#ExternalEntityList"
+        "ExternalEntityList": "https://www.w3.org/ns/credentials/recognized-entities#ExternalEntityList",
+        "multibase": "https://w3id.org/security#multibase"
     }
 }

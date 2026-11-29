@@ -1,4 +1,4 @@
-@prefix fd: <https://www.w3.org/ns/credentials/forgeryDefense#> .
+@prefix fd: <https://www.w3.org/ns/credentials/forgery-defense#> .
 @prefix cred: <https://w3.org/2018/credentials#> .
 @prefix sec: <https://w3id.org/security#> .
 @prefix dc: <http://purl.org/dc/terms/> .
@@ -15,7 +15,7 @@ fd: a owl:Ontology ;
     dc:title """VC Forgery Defense Vocabulary v1.1"""@en ;
     dc:description """RDFS [[RDF-SCHEMA]] vocabulary used by the [[[vc-forgery-defense-1.0]]] [[vc-forgery-defense-1.0]]"""^^rdf:HTML ;
     rdfs:seeAlso <https://www.w3.org/TR/vc-forgery-defense-1.0/> ;
-    dc:date "2026-11-26"^^xsd:date ;
+    dc:date "2026-11-29"^^xsd:date ;
 .
 
 # Property definitions
@@ -23,15 +23,15 @@ fd:witnessSeed a rdf:Property, owl:DatatypeProperty ;
     rdfs:domain fd:WitnessList ;
     rdfs:range xsd:string ;
     rdfs:label "Witness seed" ;
-    rdfs:isDefinedBy <https://www.w3.org/TR/vc-forgery-defense-1.0/#witness-list-properties>, <https://www.w3.org/ns/credentials/forgeryDefense#> ;
+    rdfs:isDefinedBy <https://www.w3.org/TR/vc-forgery-defense-1.0/#dfn-witnessseed>, <https://www.w3.org/ns/credentials/forgery-defense#> ;
     vs:term_status "stable" ;
 .
 
 fd:witnessLength a rdf:Property, owl:DatatypeProperty ;
     rdfs:domain fd:WitnessList ;
     rdfs:range xsd:positiveInteger ;
-    rdfs:label "Witness witness" ;
-    rdfs:isDefinedBy <https://www.w3.org/TR/vc-forgery-defense-1.0/#witness-list-properties>, <https://www.w3.org/ns/credentials/forgeryDefense#> ;
+    rdfs:label "Witness length" ;
+    rdfs:isDefinedBy <https://www.w3.org/TR/vc-forgery-defense-1.0/#dfn-witnesslength>, <https://www.w3.org/ns/credentials/forgery-defense#> ;
     vs:term_status "stable" ;
 .
 
@@ -39,7 +39,7 @@ fd:witnessCount a rdf:Property, owl:DatatypeProperty ;
     rdfs:domain fd:WitnessList ;
     rdfs:range xsd:positiveInteger ;
     rdfs:label "Witness count" ;
-    rdfs:isDefinedBy <https://www.w3.org/TR/vc-forgery-defense-1.0/#witness-list-properties>, <https://www.w3.org/ns/credentials/forgeryDefense#> ;
+    rdfs:isDefinedBy <https://www.w3.org/TR/vc-forgery-defense-1.0/#dfn-witnesscount>, <https://www.w3.org/ns/credentials/forgery-defense#> ;
     vs:term_status "stable" ;
 .
 
@@ -47,7 +47,7 @@ fd:encodedWitnesses a rdf:Property, owl:DatatypeProperty ;
     rdfs:domain fd:WitnessList ;
     rdfs:range sec:multibase ;
     rdfs:label "Encoded witnesses" ;
-    rdfs:isDefinedBy <https://www.w3.org/TR/vc-forgery-defense-1.0/#witness-list-properties>, <https://www.w3.org/ns/credentials/forgeryDefense#> ;
+    rdfs:isDefinedBy <https://www.w3.org/TR/vc-forgery-defense-1.0/#dfn-encodedwitnesses>, <https://www.w3.org/ns/credentials/forgery-defense#> ;
     vs:term_status "stable" ;
 .
 
@@ -55,7 +55,7 @@ fd:witnessListCredential a rdf:Property, owl:ObjectProperty ;
     rdfs:domain fd:WitnessListEntry ;
     rdfs:range fd:WitnessListCredential ;
     rdfs:label "pointer to a witness list credential" ;
-    rdfs:isDefinedBy <https://www.w3.org/TR/vc-forgery-defense-1.0/#witness-list-entry>, <https://www.w3.org/ns/credentials/forgeryDefense#> ;
+    rdfs:isDefinedBy <https://www.w3.org/TR/vc-forgery-defense-1.0/#dfn-witnesslistcredential>, <https://www.w3.org/ns/credentials/forgery-defense#> ;
     vs:term_status "stable" ;
 .
 
@@ -63,7 +63,7 @@ fd:witnessIndex a rdf:Property, owl:DatatypeProperty ;
     rdfs:domain fd:WitnessListEntry ;
     rdfs:range xsd:positiveInteger ;
     rdfs:label "Witness index in a witness list credential" ;
-    rdfs:isDefinedBy <https://www.w3.org/TR/vc-forgery-defense-1.0/#witness-list-entry>, <https://www.w3.org/ns/credentials/forgeryDefense#> ;
+    rdfs:isDefinedBy <https://www.w3.org/TR/vc-forgery-defense-1.0/#dfn-witnessindex>, <https://www.w3.org/ns/credentials/forgery-defense#> ;
     vs:term_status "stable" ;
 .
 
@@ -71,20 +71,20 @@ fd:witnessIndex a rdf:Property, owl:DatatypeProperty ;
 fd:WitnessListCredential a rdfs:Class ;
     rdfs:subClassOf cred:VerifiableCredential ;
     rdfs:label "Witness list credential class" ;
-    rdfs:isDefinedBy <https://www.w3.org/TR/vc-forgery-defense-1.0/#witness-list-credential>, <https://www.w3.org/ns/credentials/forgeryDefense#> ;
+    rdfs:isDefinedBy <hhttp://localhost:8001/LocalData/github/VC/vc-forgery-defense/#witness-list-credential>, <https://www.w3.org/ns/credentials/forgery-defense#> ;
     vs:term_status "stable" ;
 .
 
 fd:WitnessList a rdfs:Class ;
     rdfs:label "Witness list credential subject class" ;
-    rdfs:isDefinedBy <https://www.w3.org/TR/vc-forgery-defense-1.0/#witness-list-credential>, <https://www.w3.org/ns/credentials/forgeryDefense#> ;
+    rdfs:isDefinedBy <https://www.w3.org/TR/vc-forgery-defense-1.0/#dfn-witnesslist>, <https://www.w3.org/ns/credentials/forgery-defense#> ;
     vs:term_status "stable" ;
 .
 
 fd:WitnessListEntry a rdfs:Class ;
     rdfs:subClassOf cred:CredentialStatus ;
     rdfs:label "Witness list credential status entry" ;
-    rdfs:isDefinedBy <https://www.w3.org/TR/vc-forgery-defense-1.0/#witness-list-entry>, <https://www.w3.org/ns/credentials/forgeryDefense#> ;
+    rdfs:isDefinedBy <https://www.w3.org/TR/vc-forgery-defense-1.0/#witness-list-entry>, <https://www.w3.org/ns/credentials/forgery-defense#> ;
     vs:term_status "stable" ;
 .
 
@@ -92,7 +92,7 @@ fd:WitnessListEntry a rdfs:Class ;
 
 # Definitions of datatypes
 # Context files and their mentions
-<https://www.w3.org/ns/credentials/forgeryDefense/v1.0rc1> a jsonld:Context ;
+<https://www.w3.org/ns/credentials/forgery-defense/v1rc1> a jsonld:Context ;
     schema:mentions
         cred:credentialSubject,
         fd:WitnessListCredential,

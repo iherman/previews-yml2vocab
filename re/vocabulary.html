@@ -17,8 +17,8 @@
     <script class="remove">
         var respecConfig = {
             specStatus: "base",
-            shortName: "2018/credentials/",
-            thisVersion: "https://www.w3.org/2018/credentials/",
+            shortName: "ns/credentials/recognized-entities",
+            thisVersion: "https://www.w3.org/ns/credentials/recognized-entities",
             doJsonLd: true,
             editors: [{
                 name: "Ivan Herman",
@@ -145,7 +145,7 @@
         </p>
         <dl>
             <dt>Published:</dt>
-            <dd><time property="dc:date" id="time">2026-11-25</time></dd>
+            <dd><time property="dc:date" id="time">2026-11-29</time></dd>
             <dt>Version Info:</dt>
             <dd>1.0</dd>
             <dt id="see_also">See Also: <a href="https://www.w3.org/TR/vc-recognized-entities/">https://www.w3.org/TR/vc-recognized-entities/</a></dt>
@@ -234,6 +234,7 @@
                         <li><a href="#662ea06a54ad1467a6760e758f1ffc90ab5ab21a41c44d02aef72694b114eb71"><code>sameAs<code></code></code></a></li>
                         <li><a href="#6ea44d161e319fb815b31b7d7fda2c80497f314b5f5e40f9445d20ba43bbfc48"><code>url<code></code></code></a></li>
                         <li><a href="#1c2059d8a9b5c10a54ba77dae600e4c97cd023c056cdd48fab98ea2c496fc99f"><code>digestMultibase<code></code></code></a></li>
+                        <li><a href="#5e44586bc89350cc77a02d19f6d28e1a0af80c06a823f0482fdeb765ec0e2262"><code>multibase<code></code></code></a></li>
                     </ul>
                 </details>
             </li>
@@ -524,7 +525,7 @@
                     <dt>Domain:</dt>
                     <dd><a href="#RecognizedAction"><code>RecognizedAction</code></a></dd>
                     <dt>Range:</dt>
-                    <dd><code>xsd:string</code></dd>
+                    <dd><a href="http://www.w3.org/2001/XMLSchema#string"><code>xsd:string</code></a></dd>
                 </dl>
                 <dl class="terms">
                     <dt>Relevant <code>@context</code>:</dt>
@@ -565,7 +566,8 @@
             <section id="79a6029425e48d25277bb0f069aa517894431c11815f186f1522399373c7ea3e">
                 <h4><code>issuer</code></h4>
                 <p><em>Issuer of a Recognized Entity Credential</em></p>
-                <div>When used in a recognized entity credential, the value must be restricted to recognized issuer.</div>
+                <div>When used in a recognized entity credential, the value must be restricted to recognized issuer.<br><br>The property's value should be a URL, i.e., not a
+                    literal.</div>
                 <p class="note">
                     <b>This term is formally defined in another vocabulary</b>
                     (as <a href="https://www.w3.org/2018/credentials#issuer">cred:issuer</a>), but is frequently used with this vocabulary and has been
@@ -579,12 +581,41 @@
             <section id="e2d5b626929c13d8aa768b72420dca4808855889e4ccefb69e0aa051ce0a06b1">
                 <h4><code>credentialSubject</code></h4>
                 <p><em>Credential subject for recognized entities</em></p>
-                <div>When used in a recognized entity credential, the value must be restricted to recognized entities.</div>
+                <div>When used in a recognized entity credential, the value must be restricted to recognized entities.<br><br>The property's value should be a URL, i.e., not a
+                    literal.</div>
                 <p class="note">
                     <b>This term is formally defined in another vocabulary</b>
                     (as <a href="https://www.w3.org/2018/credentials#credentialSubject">cred:credentialSubject</a>), but is frequently used with this vocabulary and has been
                     included to aid readability of this document.
                 </p>
+                <dl class="terms">
+                    <dt>Relevant <code>@context</code>:</dt>
+                    <dd><a href="https://www.w3.org/ns/credentials/recognized-entities/v1"><code>https://www.w3.org/ns/credentials/recognized-entities/v1</code></a></dd>
+                </dl>
+            </section>
+        </section>
+
+        <section id="datatype_definitions" class="term_definitions">
+            <h2>Datatype definitions</h2>
+            <p>The following are datatype definitions in the <code>re</code> namespace.</p>
+            <section id="5e44586bc89350cc77a02d19f6d28e1a0af80c06a823f0482fdeb765ec0e2262">
+                <h4><code>multibase</code></h4>
+                <p><em>Multibase</em></p>
+                <div>A Multibase-encoded value, as defined by the Controlled Identifiers specification; declared so that <code>digestMultibase</code> is typed exactly as in the
+                    Verifiable Credentials v2 context.</div>
+                <p class="note">
+                    <b>This term is formally defined in another vocabulary</b>
+                    (as <a href="https://w3id.org/security#multibase">sec:multibase</a>), but is frequently used with this vocabulary and has been
+                    included to aid readability of this document.
+                </p>
+                <dl class="terms">
+                    <dt>Derived from:</dt>
+                    <dd><a href="http://www.w3.org/2001/XMLSchema#string"><code>xsd:string</code></a></dd>
+                </dl>
+                <dl class="terms">
+                    <dt>Range of:</dt>
+                    <dd><a href="#1c2059d8a9b5c10a54ba77dae600e4c97cd023c056cdd48fab98ea2c496fc99f"><code>digestMultibase</code></a></dd>
+                </dl>
                 <dl class="terms">
                     <dt>Relevant <code>@context</code>:</dt>
                     <dd><a href="https://www.w3.org/ns/credentials/recognized-entities/v1"><code>https://www.w3.org/ns/credentials/recognized-entities/v1</code></a></dd>

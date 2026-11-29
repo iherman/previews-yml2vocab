@@ -56,8 +56,8 @@
     <script class="remove">
         var respecConfig = {
             specStatus: "base",
-            shortName: "ns/credentials/status",
-            thisVersion: "https://www.w3.org/ns/credentials/status/",
+            shortName: "ns/credentials/forgery-defense",
+            thisVersion: "https://www.w3.org/ns/credentials/forgery-defense/",
             doJsonLd: true,
             editors: [{
                 name: "Ivan Herman",
@@ -169,7 +169,7 @@
         </p>
         <dl>
             <dt>Published:</dt>
-            <dd><time property="dc:date" id="time">2026-11-26</time></dd>
+            <dd><time property="dc:date" id="time">2026-11-29</time></dd>
             <dt>Version Info:</dt>
             <dd>1.0</dd>
             <dt id="see_also">See Also: <a href="https://www.w3.org/TR/vc-forgery-defense-1.0/">https://www.w3.org/TR/vc-forgery-defense-1.0/</a></dt>
@@ -228,7 +228,7 @@
         <p>This specification makes use of the following namespaces:</p>
         <dl class="terms" id="namespaces">
             <dt><code>fd</code></dt>
-            <dd><code>https://www.w3.org/ns/credentials/forgeryDefense#</code></dd>
+            <dd><code>https://www.w3.org/ns/credentials/forgery-defense#</code></dd>
             <dt><code>cred</code></dt>
             <dd><code>https://w3.org/2018/credentials#</code></dd>
             <dt><code>sec</code></dt>
@@ -250,7 +250,7 @@
         <h2><code>@context</code> files</h2>
         <p>The following <code>@context</code> files make use of the terms defined in this specification:</p>
         <ul id="contexts">
-            <li><a href="https://www.w3.org/ns/credentials/forgeryDefense/v1.0rc1"><code>https://www.w3.org/ns/credentials/forgeryDefense/v1.0rc1</code></a>
+            <li><a href="https://www.w3.org/ns/credentials/forgery-defense/v1rc1"><code>https://www.w3.org/ns/credentials/forgery-defense/v1rc1</code></a>
                 <details>
                     <summary>term list</summary>
                     <ul>
@@ -277,7 +277,7 @@
             <section id="witnessSeed">
                 <h4><code>witnessSeed</code></h4>
                 <p><em>Witness seed</em></p>
-                <p>See the <a href="https://www.w3.org/TR/vc-forgery-defense-1.0/#witness-list-properties">formal definition of the term</a>.</p>
+                <p>See the <a href="https://www.w3.org/TR/vc-forgery-defense-1.0/#dfn-witnessseed">formal definition of the term</a>.</p>
                 <dl class="terms">
                     <dt>Domain:</dt>
                     <dd><a href="#WitnessList"><code>WitnessList</code></a></dd>
@@ -286,13 +286,13 @@
                 </dl>
                 <dl class="terms">
                     <dt>Relevant <code>@context</code>:</dt>
-                    <dd><a href="https://www.w3.org/ns/credentials/forgeryDefense/v1.0rc1"><code>https://www.w3.org/ns/credentials/forgeryDefense/v1.0rc1</code></a></dd>
+                    <dd><a href="https://www.w3.org/ns/credentials/forgery-defense/v1rc1"><code>https://www.w3.org/ns/credentials/forgery-defense/v1rc1</code></a></dd>
                 </dl>
             </section>
             <section id="witnessLength">
                 <h4><code>witnessLength</code></h4>
-                <p><em>Witness witness</em></p>
-                <p>See the <a href="https://www.w3.org/TR/vc-forgery-defense-1.0/#witness-list-properties">formal definition of the term</a>.</p>
+                <p><em>Witness length</em></p>
+                <p>See the <a href="https://www.w3.org/TR/vc-forgery-defense-1.0/#dfn-witnesslength">formal definition of the term</a>.</p>
                 <dl class="terms">
                     <dt>Domain:</dt>
                     <dd><a href="#WitnessList"><code>WitnessList</code></a></dd>
@@ -301,13 +301,13 @@
                 </dl>
                 <dl class="terms">
                     <dt>Relevant <code>@context</code>:</dt>
-                    <dd><a href="https://www.w3.org/ns/credentials/forgeryDefense/v1.0rc1"><code>https://www.w3.org/ns/credentials/forgeryDefense/v1.0rc1</code></a></dd>
+                    <dd><a href="https://www.w3.org/ns/credentials/forgery-defense/v1rc1"><code>https://www.w3.org/ns/credentials/forgery-defense/v1rc1</code></a></dd>
                 </dl>
             </section>
             <section id="witnessCount">
                 <h4><code>witnessCount</code></h4>
                 <p><em>Witness count</em></p>
-                <p>See the <a href="https://www.w3.org/TR/vc-forgery-defense-1.0/#witness-list-properties">formal definition of the term</a>.</p>
+                <p>See the <a href="https://www.w3.org/TR/vc-forgery-defense-1.0/#dfn-witnesscount">formal definition of the term</a>.</p>
                 <dl class="terms">
                     <dt>Domain:</dt>
                     <dd><a href="#WitnessList"><code>WitnessList</code></a></dd>
@@ -316,13 +316,13 @@
                 </dl>
                 <dl class="terms">
                     <dt>Relevant <code>@context</code>:</dt>
-                    <dd><a href="https://www.w3.org/ns/credentials/forgeryDefense/v1.0rc1"><code>https://www.w3.org/ns/credentials/forgeryDefense/v1.0rc1</code></a></dd>
+                    <dd><a href="https://www.w3.org/ns/credentials/forgery-defense/v1rc1"><code>https://www.w3.org/ns/credentials/forgery-defense/v1rc1</code></a></dd>
                 </dl>
             </section>
             <section id="encodedWitnesses">
                 <h4><code>encodedWitnesses</code></h4>
                 <p><em>Encoded witnesses</em></p>
-                <p>See the <a href="https://www.w3.org/TR/vc-forgery-defense-1.0/#witness-list-properties">formal definition of the term</a>.</p>
+                <p>See the <a href="https://www.w3.org/TR/vc-forgery-defense-1.0/#dfn-encodedwitnesses">formal definition of the term</a>.</p>
                 <dl class="terms">
                     <dt>Domain:</dt>
                     <dd><a href="#WitnessList"><code>WitnessList</code></a></dd>
@@ -331,7 +331,7 @@
                 </dl>
                 <dl class="terms">
                     <dt>Relevant <code>@context</code>:</dt>
-                    <dd><a href="https://www.w3.org/ns/credentials/forgeryDefense/v1.0rc1"><code>https://www.w3.org/ns/credentials/forgeryDefense/v1.0rc1</code></a></dd>
+                    <dd><a href="https://www.w3.org/ns/credentials/forgery-defense/v1rc1"><code>https://www.w3.org/ns/credentials/forgery-defense/v1rc1</code></a></dd>
                 </dl>
             </section>
             <section id="e2d5b626929c13d8aa768b72420dca4808855889e4ccefb69e0aa051ce0a06b1" class="hidden">
@@ -345,13 +345,13 @@
                 </p>
                 <dl class="terms">
                     <dt>Relevant <code>@context</code>:</dt>
-                    <dd><a href="https://www.w3.org/ns/credentials/forgeryDefense/v1.0rc1"><code>https://www.w3.org/ns/credentials/forgeryDefense/v1.0rc1</code></a></dd>
+                    <dd><a href="https://www.w3.org/ns/credentials/forgery-defense/v1rc1"><code>https://www.w3.org/ns/credentials/forgery-defense/v1rc1</code></a></dd>
                 </dl>
             </section>
             <section id="witnessListCredential">
                 <h4><code>witnessListCredential</code></h4>
                 <p><em>pointer to a witness list credential</em></p>
-                <p>See the <a href="https://www.w3.org/TR/vc-forgery-defense-1.0/#witness-list-entry">formal definition of the term</a>.</p>
+                <p>See the <a href="https://www.w3.org/TR/vc-forgery-defense-1.0/#dfn-witnesslistcredential">formal definition of the term</a>.</p>
                 <dl class="terms">
                     <dt>Domain:</dt>
                     <dd><a href="#WitnessListEntry"><code>WitnessListEntry</code></a></dd>
@@ -360,13 +360,13 @@
                 </dl>
                 <dl class="terms">
                     <dt>Relevant <code>@context</code>:</dt>
-                    <dd><a href="https://www.w3.org/ns/credentials/forgeryDefense/v1.0rc1"><code>https://www.w3.org/ns/credentials/forgeryDefense/v1.0rc1</code></a></dd>
+                    <dd><a href="https://www.w3.org/ns/credentials/forgery-defense/v1rc1"><code>https://www.w3.org/ns/credentials/forgery-defense/v1rc1</code></a></dd>
                 </dl>
             </section>
             <section id="witnessIndex">
                 <h4><code>witnessIndex</code></h4>
                 <p><em>Witness index in a witness list credential</em></p>
-                <p>See the <a href="https://www.w3.org/TR/vc-forgery-defense-1.0/#witness-list-entry">formal definition of the term</a>.</p>
+                <p>See the <a href="https://www.w3.org/TR/vc-forgery-defense-1.0/#dfn-witnessindex">formal definition of the term</a>.</p>
                 <dl class="terms">
                     <dt>Domain:</dt>
                     <dd><a href="#WitnessListEntry"><code>WitnessListEntry</code></a></dd>
@@ -375,7 +375,7 @@
                 </dl>
                 <dl class="terms">
                     <dt>Relevant <code>@context</code>:</dt>
-                    <dd><a href="https://www.w3.org/ns/credentials/forgeryDefense/v1.0rc1"><code>https://www.w3.org/ns/credentials/forgeryDefense/v1.0rc1</code></a></dd>
+                    <dd><a href="https://www.w3.org/ns/credentials/forgery-defense/v1rc1"><code>https://www.w3.org/ns/credentials/forgery-defense/v1rc1</code></a></dd>
                 </dl>
             </section>
         </section>
@@ -386,7 +386,7 @@
             <section id="WitnessListCredential">
                 <h4><code>WitnessListCredential</code></h4>
                 <p><em>Witness list credential class</em></p>
-                <p>See the <a href="https://www.w3.org/TR/vc-forgery-defense-1.0/#witness-list-credential">formal definition of the term</a>.</p>
+                <p>See the <a href="hhttp://localhost:8001/LocalData/github/VC/vc-forgery-defense/#witness-list-credential">formal definition of the term</a>.</p>
                 <dl class="terms">
                     <dt>Subclass of:</dt>
                     <dd><a href="https://w3.org/2018/credentials#VerifiableCredential"><code>cred:VerifiableCredential</code></a></dd>
@@ -397,13 +397,13 @@
                 </dl>
                 <dl class="terms">
                     <dt>Relevant <code>@context</code>:</dt>
-                    <dd><a href="https://www.w3.org/ns/credentials/forgeryDefense/v1.0rc1"><code>https://www.w3.org/ns/credentials/forgeryDefense/v1.0rc1</code></a></dd>
+                    <dd><a href="https://www.w3.org/ns/credentials/forgery-defense/v1rc1"><code>https://www.w3.org/ns/credentials/forgery-defense/v1rc1</code></a></dd>
                 </dl>
             </section>
             <section id="WitnessList">
                 <h4><code>WitnessList</code></h4>
                 <p><em>Witness list credential subject class</em></p>
-                <p>See the <a href="https://www.w3.org/TR/vc-forgery-defense-1.0/#witness-list-credential">formal definition of the term</a>.</p>
+                <p>See the <a href="https://www.w3.org/TR/vc-forgery-defense-1.0/#dfn-witnesslist">formal definition of the term</a>.</p>
                 <dl class="terms">
                     <dt>Domain of:</dt>
                     <dd><a href="#witnessSeed"><code>witnessSeed</code></a>, <a href="#witnessLength"><code>witnessLength</code></a>, <a
@@ -424,7 +424,7 @@
                 </dl>
                 <dl class="terms">
                     <dt>Relevant <code>@context</code>:</dt>
-                    <dd><a href="https://www.w3.org/ns/credentials/forgeryDefense/v1.0rc1"><code>https://www.w3.org/ns/credentials/forgeryDefense/v1.0rc1</code></a></dd>
+                    <dd><a href="https://www.w3.org/ns/credentials/forgery-defense/v1rc1"><code>https://www.w3.org/ns/credentials/forgery-defense/v1rc1</code></a></dd>
                 </dl>
             </section>
         </section>
