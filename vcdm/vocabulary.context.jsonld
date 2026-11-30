@@ -87,6 +87,10 @@
                 "@protected": true,
                 "id": "@id",
                 "type": "@type",
+                "exchangeData": {
+                    "@id": "https://www.w3.org/2018/credentials#exchangeData",
+                    "@type": "@json"
+                },
                 "holder": {
                     "@id": "https://www.w3.org/2018/credentials#holder",
                     "@type": "@id"
@@ -117,7 +121,7 @@
                 "challenge": "https://w3id.org/security#challenge",
                 "expires": {
                     "@id": "https://w3id.org/security#expiration",
-                    "@type": "http://www.w3.org/2001/XMLSchema#dateType"
+                    "@type": "http://www.w3.org/2001/XMLSchema#dateTime"
                 },
                 "created": {
                     "@id": "http://purl.org/dc/terms/created",
