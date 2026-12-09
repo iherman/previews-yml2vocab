@@ -10,14 +10,10 @@
     }
 }%%
 classDiagram
-    direction LR
+    direction TB
     accTitle: Verifiable Credentials Vocabulary v2.1
     accDescr {
-        Mermaid representation of the vocabulary, see the non-visual structure of the diagram
-        on ./vocabulary.mmd. Classes on the diagram correspond to the RDFS classes; connecting
-        lines with labels represent properties with ranges and domains defined in this vocabulary,
-        and entries in the class boxes correspond to properties on a class that have external
-        resources or datatypes as values.
+        RDFS [[RDF-SCHEMA]] vocabulary used by the Verifiable Credentials [[vc-data-model-2.1]]. See also:https://www.w3.org/TR/vc-data-model-2.1/
     }
     class CredentialEvidence {}
     class CredentialSchema {}
@@ -63,5 +59,3 @@ classDiagram
     VerifiablePresentation --> VerifiableCredentialGraph : verifiableCredential
     VerifiablePresentation --> TermsOfUse : termsOfUse
 
-    VerifiableCredentialGraph ..> VerifiableCredential : graph containment
-    VerifiableCredentialGraph ..> EnvelopedVerifiableCredential : graph containment

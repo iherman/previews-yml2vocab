@@ -1,221 +1,221 @@
 {
-    "@context": {
-        "cs": "https://www.w3.org/ns/credentials/status#",
-        "cred": "https://w3.org/2018/credentials#",
-        "sec": "https://w3id.org/security#",
-        "dc": "http://purl.org/dc/terms/",
-        "owl": "http://www.w3.org/2002/07/owl#",
-        "rdf": "http://www.w3.org/1999/02/22-rdf-syntax-ns#",
-        "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
-        "xsd": "http://www.w3.org/2001/XMLSchema#",
-        "vs": "http://www.w3.org/2003/06/sw-vocab-status/ns#",
-        "schema": "http://schema.org/",
-        "jsonld": "http://www.w3.org/ns/json-ld#",
-        "dc:date": {
-            "@type": "xsd:date"
-        },
-        "rdfs:domain": {
-            "@type": "@id"
-        },
-        "rdfs:range": {
-            "@type": "@id"
-        },
-        "rdfs:seeAlso": {
-            "@type": "@id"
-        },
-        "rdfs:subClassOf": {
-            "@type": "@id"
-        },
-        "rdfs:subPropertyOf": {
-            "@type": "@id"
-        },
-        "rdfs:isDefinedBy": {
-            "@type": "@id"
-        },
-        "owl:oneOf": {
-            "@container": "@list",
-            "@type": "@vocab"
-        },
-        "owl:deprecated": {
-            "@type": "xsd:boolean"
-        },
-        "owl:inverseOf": {
-            "@type": "@vocab"
-        },
-        "owl:unionOf": {
-            "@container": "@list",
-            "@type": "@vocab"
-        },
-        "mentions": {
-            "@id": "schema:mentions",
-            "@type": "@id"
-        }
+  "@context": {
+    "cs": "https://www.w3.org/ns/credentials/status#",
+    "cred": "https://w3.org/2018/credentials#",
+    "sec": "https://w3id.org/security#",
+    "dc": "http://purl.org/dc/terms/",
+    "owl": "http://www.w3.org/2002/07/owl#",
+    "rdf": "http://www.w3.org/1999/02/22-rdf-syntax-ns#",
+    "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
+    "xsd": "http://www.w3.org/2001/XMLSchema#",
+    "vs": "http://www.w3.org/2003/06/sw-vocab-status/ns#",
+    "schema": "http://schema.org/",
+    "jsonld": "http://www.w3.org/ns/json-ld#",
+    "dc:date": {
+      "@type": "xsd:date"
     },
-    "@included": [{
-        "@id": "https://www.w3.org/ns/credentials/status#",
-        "@type": "owl:Ontology",
-        "dc:title": {
-            "@value": "Bitstring Status List Vocabulary v1.1",
-            "@language": "en"
-        },
-        "dc:description": {
-            "@value": "RDFS [[RDF-SCHEMA]] vocabulary used by the [[[VC-BITSTRING-STATUS-LIST-1.1]]] [[VC-BITSTRING-STATUS-LIST-1.1]]",
-            "@type": "http://www.w3.org/1999/02/22-rdf-syntax-ns#HTML"
-        },
-        "rdfs:seeAlso": "https://www.w3.org/TR/vc-bitstring-status-list-1.1/",
-        "dc:date": "2026-11-30"
-    }, {
-        "@id": "cs:statusPurpose",
-        "@type": ["rdf:Property", "owl:DatatypeProperty"],
-        "rdfs:domain": {
-            "@type": "owl:Class",
-            "owl:unionOf": ["cs:BitstringStatusList", "cs:BitstringStatusListEntry", "cs:TerseBitstringStatusListEntry"]
-        },
-        "rdfs:range": "xsd:string",
-        "rdfs:label": "The purpose of the status list",
-        "rdfs:isDefinedBy": ["https://www.w3.org/TR/vc-bitstring-status-list-1.1/#statusPurpose", "https://www.w3.org/ns/credentials/status#"],
-        "vs:term_status": "stable"
-    }, {
-        "@id": "cs:statusListIndex",
-        "@type": ["rdf:Property", "owl:DatatypeProperty"],
-        "rdfs:domain": {
-            "@type": "owl:Class",
-            "owl:unionOf": ["cs:BitstringStatusListEntry", "cs:TerseBitstringStatusListEntry"]
-        },
-        "rdfs:range": "xsd:nonNegativeInteger",
-        "rdfs:label": "The position of the entry in the status list",
-        "rdfs:isDefinedBy": ["https://www.w3.org/TR/vc-bitstring-status-list-1.1/#statusListIndex", "https://www.w3.org/ns/credentials/status#"],
-        "vs:term_status": "stable"
-    }, {
-        "@id": "cs:statusListCredential",
-        "@type": ["rdf:Property", "owl:ObjectProperty"],
-        "rdfs:domain": {
-            "@type": "owl:Class",
-            "owl:unionOf": ["cs:BitstringStatusListEntry", "cs:TerseBitstringStatusListEntry"]
-        },
-        "rdfs:range": "cs:BitstringStatusListCredential",
-        "rdfs:label": "The location of the status list credential",
-        "rdfs:isDefinedBy": ["https://www.w3.org/TR/vc-bitstring-status-list-1.1/#statusListCredential", "https://www.w3.org/ns/credentials/status#"],
-        "vs:term_status": "stable"
-    }, {
-        "@id": "cs:encodedList",
-        "@type": "rdf:Property",
-        "rdfs:domain": "cs:BitstringStatusList",
-        "rdfs:range": "sec:multibase",
-        "rdfs:label": "The encoded status list bitstring",
-        "rdfs:isDefinedBy": ["https://www.w3.org/TR/vc-bitstring-status-list-1.1/#encodedList", "https://www.w3.org/ns/credentials/status#"],
-        "vs:term_status": "stable"
-    }, {
-        "@id": "cs:ttl",
-        "@type": ["rdf:Property", "owl:DatatypeProperty"],
-        "rdfs:domain": "cs:BitstringStatusList",
-        "rdfs:range": "xsd:string",
-        "rdfs:label": "Time to live in milliseconds",
-        "rdfs:isDefinedBy": ["https://www.w3.org/TR/vc-bitstring-status-list-1.1/#ttl", "https://www.w3.org/ns/credentials/status#"],
-        "vs:term_status": "stable"
-    }, {
-        "@id": "cs:statusSize",
-        "@type": ["rdf:Property", "owl:DatatypeProperty"],
-        "rdfs:domain": {
-            "@type": "owl:Class",
-            "owl:unionOf": ["cs:BitstringStatusListEntry", "cs:TerseBitstringStatusListEntry"]
-        },
-        "rdfs:range": "xsd:positiveInteger",
-        "rdfs:label": "Bitstring entry size in bits",
-        "rdfs:isDefinedBy": ["https://www.w3.org/TR/vc-bitstring-status-list-1.1/#statusSize", "https://www.w3.org/ns/credentials/status#"],
-        "vs:term_status": "stable"
-    }, {
-        "@id": "cs:statusMessage",
-        "@type": ["rdf:Property", "owl:ObjectProperty"],
-        "rdfs:domain": {
-            "@type": "owl:Class",
-            "owl:unionOf": ["cs:BitstringStatusListEntry", "cs:TerseBitstringStatusListEntry"]
-        },
-        "rdfs:range": "cs:BitstringStatusMessage",
-        "rdfs:label": "Status message",
-        "rdfs:isDefinedBy": ["https://www.w3.org/TR/vc-bitstring-status-list-1.1/#statusMessage", "https://www.w3.org/ns/credentials/status#"],
-        "vs:term_status": "stable"
-    }, {
-        "@id": "cs:status",
-        "@type": ["rdf:Property", "owl:DatatypeProperty"],
-        "rdfs:domain": "cs:BitstringStatusMessage",
-        "rdfs:range": "xsd:string",
-        "rdfs:label": "Hexadecimal value of a status message",
-        "rdfs:isDefinedBy": ["https://www.w3.org/TR/vc-bitstring-status-list-1.1/#status", "https://www.w3.org/ns/credentials/status#"],
-        "vs:term_status": "stable"
-    }, {
-        "@id": "cs:message",
-        "@type": ["rdf:Property", "owl:DatatypeProperty"],
-        "rdfs:domain": "cs:BitstringStatusMessage",
-        "rdfs:range": "xsd:string",
-        "rdfs:label": "Human-readable message of a status value",
-        "rdfs:isDefinedBy": ["https://www.w3.org/TR/vc-bitstring-status-list-1.1/#message", "https://www.w3.org/ns/credentials/status#"],
-        "vs:term_status": "stable"
-    }, {
-        "@id": "cs:statusReference",
-        "@type": ["rdf:Property", "owl:ObjectProperty"],
-        "rdfs:domain": {
-            "@type": "owl:Class",
-            "owl:unionOf": ["cs:BitstringStatusListEntry", "cs:TerseBitstringStatusListEntry"]
-        },
-        "rdfs:label": "Reference documentation for status messages",
-        "rdfs:isDefinedBy": ["https://www.w3.org/TR/vc-bitstring-status-list-1.1/#statusReference", "https://www.w3.org/ns/credentials/status#"],
-        "vs:term_status": "stable"
-    }, {
-        "@id": "cs:terseStatusListBaseUrl",
-        "@type": ["rdf:Property", "owl:ObjectProperty"],
-        "rdfs:domain": "cs:TerseBitstringStatusListEntry",
-        "rdfs:label": "Terse status list base url",
-        "rdfs:isDefinedBy": ["https://www.w3.org/TR/vc-bitstring-status-list-1.1/#tersebitstringstatuslistentry", "https://www.w3.org/ns/credentials/status#"],
-        "vs:term_status": "stable"
-    }, {
-        "@id": "cs:terseStatusListIndex",
-        "@type": ["rdf:Property", "owl:DatatypeProperty"],
-        "rdfs:domain": "cs:TerseBitstringStatusListEntry",
-        "rdfs:range": "xsd:unsignedInt",
-        "rdfs:label": "Terse status list index",
-        "rdfs:isDefinedBy": ["https://www.w3.org/TR/vc-bitstring-status-list-1.1/#tersebitstringstatuslistentry", "https://www.w3.org/ns/credentials/status#"],
-        "vs:term_status": "stable"
-    }, {
-        "@id": "cs:BitstringStatusList",
-        "@type": "rdfs:Class",
-        "rdfs:label": "Bitstring status list class",
-        "rdfs:isDefinedBy": ["https://www.w3.org/TR/vc-bitstring-status-list-1.1/#bitstringstatuslist", "https://www.w3.org/ns/credentials/status#"],
-        "vs:term_status": "stable"
-    }, {
-        "@id": "cs:BitstringStatusListEntry",
-        "@type": "rdfs:Class",
-        "rdfs:subClassOf": ["cred:CredentialStatus"],
-        "rdfs:label": "Bitstring status list entry class",
-        "rdfs:isDefinedBy": ["https://www.w3.org/TR/vc-bitstring-status-list-1.1/#bitstringstatuslistentry", "https://www.w3.org/ns/credentials/status#"],
-        "vs:term_status": "stable"
-    }, {
-        "@id": "cs:BitstringStatusListCredential",
-        "@type": "rdfs:Class",
-        "rdfs:subClassOf": ["cred:VerifiableCredential"],
-        "rdfs:label": "Bitstring status list credential class",
-        "rdfs:isDefinedBy": ["https://www.w3.org/TR/vc-bitstring-status-list-1.1/#bitstringstatuslistcredential", "https://www.w3.org/ns/credentials/status#"],
-        "vs:term_status": "stable"
-    }, {
-        "@id": "cs:BitstringStatusMessage",
-        "@type": "rdfs:Class",
-        "rdfs:label": "Bitstring status message class",
-        "rdfs:isDefinedBy": ["https://www.w3.org/TR/vc-bitstring-status-list-1.1/#statusMessage", "https://www.w3.org/ns/credentials/status#"],
-        "vs:term_status": "stable"
-    }, {
-        "@id": "cs:TerseBitstringStatusListEntry",
-        "@type": "rdfs:Class",
-        "rdfs:subClassOf": ["cred:CredentialStatus"],
-        "rdfs:label": "Terse bitstring status list entry",
-        "rdfs:isDefinedBy": ["https://www.w3.org/TR/vc-bitstring-status-list-1.1/#tersebitstringstatuslistentry", "https://www.w3.org/ns/credentials/status#"],
-        "vs:term_status": "stable"
-    }, {
-        "@id": "https://www.w3.org/ns/credentials/status/v1.1rc1",
-        "@type": "jsonld:Context",
-        "mentions": ["cs:BitstringStatusList", "cs:BitstringStatusListCredential", "cs:BitstringStatusListEntry", "cs:BitstringStatusMessage", "cs:TerseBitstringStatusListEntry", "cs:encodedList", "cs:message", "cs:status", "cs:statusListCredential", "cs:statusListIndex", "cs:statusMessage", "cs:statusPurpose", "cs:statusReference", "cs:statusSize", "cs:terseStatusListBaseUrl", "cs:terseStatusListIndex", "cs:ttl"]
-    }, {
-        "@id": "https://www.w3.org/ns/credentials/v2.1",
-        "@type": "jsonld:Context",
-        "mentions": ["cs:BitstringStatusList", "cs:BitstringStatusListCredential", "cs:BitstringStatusListEntry", "cs:BitstringStatusMessage", "cs:TerseBitstringStatusListEntry", "cs:encodedList", "cs:message", "cs:status", "cs:statusListCredential", "cs:statusListIndex", "cs:statusMessage", "cs:statusPurpose", "cs:statusReference", "cs:statusSize", "cs:terseStatusListBaseUrl", "cs:terseStatusListIndex", "cs:ttl"]
-    }]
+    "rdfs:domain": {
+      "@type": "@id"
+    },
+    "rdfs:range": {
+      "@type": "@id"
+    },
+    "rdfs:seeAlso": {
+      "@type": "@id"
+    },
+    "rdfs:subClassOf": {
+      "@type": "@id"
+    },
+    "rdfs:subPropertyOf": {
+      "@type": "@id"
+    },
+    "rdfs:isDefinedBy": {
+      "@type": "@id"
+    },
+    "owl:oneOf": {
+      "@container": "@list",
+      "@type": "@vocab"
+    },
+    "owl:deprecated": {
+      "@type": "xsd:boolean"
+    },
+    "owl:inverseOf": {
+      "@type": "@vocab"
+    },
+    "owl:unionOf": {
+      "@container": "@list",
+      "@type": "@vocab"
+    },
+    "mentions": {
+      "@id": "schema:mentions",
+      "@type": "@id"
+    }
+  },
+  "@included": [{
+    "@id": "https://www.w3.org/ns/credentials/status#",
+    "@type": "owl:Ontology",
+    "dc:title": {
+      "@value": "Bitstring Status List Vocabulary v1.1",
+      "@language": "en"
+    },
+    "dc:description": {
+      "@value": "RDFS [[RDF-SCHEMA]] vocabulary used by the [[[VC-BITSTRING-STATUS-LIST-1.1]]] [[VC-BITSTRING-STATUS-LIST-1.1]]",
+      "@type": "http://www.w3.org/1999/02/22-rdf-syntax-ns#HTML"
+    },
+    "rdfs:seeAlso": "https://www.w3.org/TR/vc-bitstring-status-list-1.1/",
+    "dc:date": "2026-12-09"
+  }, {
+    "@id": "cs:statusPurpose",
+    "@type": ["rdf:Property", "owl:DatatypeProperty"],
+    "rdfs:domain": {
+      "@type": "owl:Class",
+      "owl:unionOf": ["cs:BitstringStatusList", "cs:BitstringStatusListEntry", "cs:TerseBitstringStatusListEntry"]
+    },
+    "rdfs:range": "xsd:string",
+    "rdfs:label": "The purpose of the status list",
+    "rdfs:isDefinedBy": ["https://www.w3.org/TR/vc-bitstring-status-list-1.1/#statusPurpose", "https://www.w3.org/ns/credentials/status#"],
+    "vs:term_status": "stable"
+  }, {
+    "@id": "cs:statusListIndex",
+    "@type": ["rdf:Property", "owl:DatatypeProperty"],
+    "rdfs:domain": {
+      "@type": "owl:Class",
+      "owl:unionOf": ["cs:BitstringStatusListEntry", "cs:TerseBitstringStatusListEntry"]
+    },
+    "rdfs:range": "xsd:nonNegativeInteger",
+    "rdfs:label": "The position of the entry in the status list",
+    "rdfs:isDefinedBy": ["https://www.w3.org/TR/vc-bitstring-status-list-1.1/#statusListIndex", "https://www.w3.org/ns/credentials/status#"],
+    "vs:term_status": "stable"
+  }, {
+    "@id": "cs:statusListCredential",
+    "@type": ["rdf:Property", "owl:ObjectProperty"],
+    "rdfs:domain": {
+      "@type": "owl:Class",
+      "owl:unionOf": ["cs:BitstringStatusListEntry", "cs:TerseBitstringStatusListEntry"]
+    },
+    "rdfs:range": "cs:BitstringStatusListCredential",
+    "rdfs:label": "The location of the status list credential",
+    "rdfs:isDefinedBy": ["https://www.w3.org/TR/vc-bitstring-status-list-1.1/#statusListCredential", "https://www.w3.org/ns/credentials/status#"],
+    "vs:term_status": "stable"
+  }, {
+    "@id": "cs:encodedList",
+    "@type": "rdf:Property",
+    "rdfs:domain": "cs:BitstringStatusList",
+    "rdfs:range": "sec:multibase",
+    "rdfs:label": "The encoded status list bitstring",
+    "rdfs:isDefinedBy": ["https://www.w3.org/TR/vc-bitstring-status-list-1.1/#encodedList", "https://www.w3.org/ns/credentials/status#"],
+    "vs:term_status": "stable"
+  }, {
+    "@id": "cs:ttl",
+    "@type": ["rdf:Property", "owl:DatatypeProperty"],
+    "rdfs:domain": "cs:BitstringStatusList",
+    "rdfs:range": "xsd:string",
+    "rdfs:label": "Time to live in milliseconds",
+    "rdfs:isDefinedBy": ["https://www.w3.org/TR/vc-bitstring-status-list-1.1/#ttl", "https://www.w3.org/ns/credentials/status#"],
+    "vs:term_status": "stable"
+  }, {
+    "@id": "cs:statusSize",
+    "@type": ["rdf:Property", "owl:DatatypeProperty"],
+    "rdfs:domain": {
+      "@type": "owl:Class",
+      "owl:unionOf": ["cs:BitstringStatusListEntry", "cs:TerseBitstringStatusListEntry"]
+    },
+    "rdfs:range": "xsd:positiveInteger",
+    "rdfs:label": "Bitstring entry size in bits",
+    "rdfs:isDefinedBy": ["https://www.w3.org/TR/vc-bitstring-status-list-1.1/#statusSize", "https://www.w3.org/ns/credentials/status#"],
+    "vs:term_status": "stable"
+  }, {
+    "@id": "cs:statusMessage",
+    "@type": ["rdf:Property", "owl:ObjectProperty"],
+    "rdfs:domain": {
+      "@type": "owl:Class",
+      "owl:unionOf": ["cs:BitstringStatusListEntry", "cs:TerseBitstringStatusListEntry"]
+    },
+    "rdfs:range": "cs:BitstringStatusMessage",
+    "rdfs:label": "Status message",
+    "rdfs:isDefinedBy": ["https://www.w3.org/TR/vc-bitstring-status-list-1.1/#statusMessage", "https://www.w3.org/ns/credentials/status#"],
+    "vs:term_status": "stable"
+  }, {
+    "@id": "cs:status",
+    "@type": ["rdf:Property", "owl:DatatypeProperty"],
+    "rdfs:domain": "cs:BitstringStatusMessage",
+    "rdfs:range": "xsd:string",
+    "rdfs:label": "Hexadecimal value of a status message",
+    "rdfs:isDefinedBy": ["https://www.w3.org/TR/vc-bitstring-status-list-1.1/#status", "https://www.w3.org/ns/credentials/status#"],
+    "vs:term_status": "stable"
+  }, {
+    "@id": "cs:message",
+    "@type": ["rdf:Property", "owl:DatatypeProperty"],
+    "rdfs:domain": "cs:BitstringStatusMessage",
+    "rdfs:range": "xsd:string",
+    "rdfs:label": "Human-readable message of a status value",
+    "rdfs:isDefinedBy": ["https://www.w3.org/TR/vc-bitstring-status-list-1.1/#message", "https://www.w3.org/ns/credentials/status#"],
+    "vs:term_status": "stable"
+  }, {
+    "@id": "cs:statusReference",
+    "@type": ["rdf:Property", "owl:ObjectProperty"],
+    "rdfs:domain": {
+      "@type": "owl:Class",
+      "owl:unionOf": ["cs:BitstringStatusListEntry", "cs:TerseBitstringStatusListEntry"]
+    },
+    "rdfs:label": "Reference documentation for status messages",
+    "rdfs:isDefinedBy": ["https://www.w3.org/TR/vc-bitstring-status-list-1.1/#statusReference", "https://www.w3.org/ns/credentials/status#"],
+    "vs:term_status": "stable"
+  }, {
+    "@id": "cs:terseStatusListBaseUrl",
+    "@type": ["rdf:Property", "owl:ObjectProperty"],
+    "rdfs:domain": "cs:TerseBitstringStatusListEntry",
+    "rdfs:label": "Terse status list base url",
+    "rdfs:isDefinedBy": ["https://www.w3.org/TR/vc-bitstring-status-list-1.1/#tersebitstringstatuslistentry", "https://www.w3.org/ns/credentials/status#"],
+    "vs:term_status": "stable"
+  }, {
+    "@id": "cs:terseStatusListIndex",
+    "@type": ["rdf:Property", "owl:DatatypeProperty"],
+    "rdfs:domain": "cs:TerseBitstringStatusListEntry",
+    "rdfs:range": "xsd:unsignedInt",
+    "rdfs:label": "Terse status list index",
+    "rdfs:isDefinedBy": ["https://www.w3.org/TR/vc-bitstring-status-list-1.1/#tersebitstringstatuslistentry", "https://www.w3.org/ns/credentials/status#"],
+    "vs:term_status": "stable"
+  }, {
+    "@id": "cs:BitstringStatusList",
+    "@type": "rdfs:Class",
+    "rdfs:label": "Bitstring status list class",
+    "rdfs:isDefinedBy": ["https://www.w3.org/TR/vc-bitstring-status-list-1.1/#bitstringstatuslist", "https://www.w3.org/ns/credentials/status#"],
+    "vs:term_status": "stable"
+  }, {
+    "@id": "cs:BitstringStatusListEntry",
+    "@type": "rdfs:Class",
+    "rdfs:subClassOf": ["cred:CredentialStatus"],
+    "rdfs:label": "Bitstring status list entry class",
+    "rdfs:isDefinedBy": ["https://www.w3.org/TR/vc-bitstring-status-list-1.1/#bitstringstatuslistentry", "https://www.w3.org/ns/credentials/status#"],
+    "vs:term_status": "stable"
+  }, {
+    "@id": "cs:BitstringStatusListCredential",
+    "@type": "rdfs:Class",
+    "rdfs:subClassOf": ["cred:VerifiableCredential"],
+    "rdfs:label": "Bitstring status list credential class",
+    "rdfs:isDefinedBy": ["https://www.w3.org/TR/vc-bitstring-status-list-1.1/#bitstringstatuslistcredential", "https://www.w3.org/ns/credentials/status#"],
+    "vs:term_status": "stable"
+  }, {
+    "@id": "cs:BitstringStatusMessage",
+    "@type": "rdfs:Class",
+    "rdfs:label": "Bitstring status message class",
+    "rdfs:isDefinedBy": ["https://www.w3.org/TR/vc-bitstring-status-list-1.1/#statusMessage", "https://www.w3.org/ns/credentials/status#"],
+    "vs:term_status": "stable"
+  }, {
+    "@id": "cs:TerseBitstringStatusListEntry",
+    "@type": "rdfs:Class",
+    "rdfs:subClassOf": ["cred:CredentialStatus"],
+    "rdfs:label": "Terse bitstring status list entry",
+    "rdfs:isDefinedBy": ["https://www.w3.org/TR/vc-bitstring-status-list-1.1/#tersebitstringstatuslistentry", "https://www.w3.org/ns/credentials/status#"],
+    "vs:term_status": "stable"
+  }, {
+    "@id": "https://www.w3.org/ns/credentials/status/v1.1rc1",
+    "@type": "jsonld:Context",
+    "mentions": ["cs:BitstringStatusList", "cs:BitstringStatusListCredential", "cs:BitstringStatusListEntry", "cs:BitstringStatusMessage", "cs:TerseBitstringStatusListEntry", "cs:encodedList", "cs:message", "cs:status", "cs:statusListCredential", "cs:statusListIndex", "cs:statusMessage", "cs:statusPurpose", "cs:statusReference", "cs:statusSize", "cs:terseStatusListBaseUrl", "cs:terseStatusListIndex", "cs:ttl"]
+  }, {
+    "@id": "https://www.w3.org/ns/credentials/v2.1",
+    "@type": "jsonld:Context",
+    "mentions": ["cs:BitstringStatusList", "cs:BitstringStatusListCredential", "cs:BitstringStatusListEntry", "cs:BitstringStatusMessage", "cs:TerseBitstringStatusListEntry", "cs:encodedList", "cs:message", "cs:status", "cs:statusListCredential", "cs:statusListIndex", "cs:statusMessage", "cs:statusPurpose", "cs:statusReference", "cs:statusSize", "cs:terseStatusListBaseUrl", "cs:terseStatusListIndex", "cs:ttl"]
+  }]
 }

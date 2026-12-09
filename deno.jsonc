@@ -1,20 +1,23 @@
 {
     "description": "Generating previews for yml2vocab related github PRs",
+    //"minimum-dependency-age": 0,
+
     "tasks": {
-        "update"     : "deno -r jsr:@iherman/yml2vocab",
-        "hidden"     : "(cd hidden; yml2vocab -c)",
-        "jsr-hidden" : "(cd hidden; deno run -A jsr:@iherman/yml2vocab/cli -c)",
-        "di"         : "(cd di; yml2vocab -m)",
-        "jsr-di"     : "(cd di; deno run -A jsr:@iherman/yml2vocab/cli -m)",
-        "did"        : "(cd did; yml2vocab -c)",
-        "jsr-did"    : "(cd did; deno run -A jsr:@iherman/yml2vocab/cli -c)",
-        "re"         : "(cd re; yml2vocab -cm)",
-        "jsr-re"     : "(cd re; deno run -A jsr:@iherman/yml2vocab/cli -cm)",
-        "sl"         : "(cd sl; yml2vocab -cm)",
-        "jsr-sl"     : "(cd sl; deno run -A jsr:@iherman/yml2vocab/cli -cm)",
-        "fd"         : "(cd fd; yml2vocab -cm)",
-        "jsr-fd"     : "(cd fd; deno run -A jsr:@iherman/yml2vocab/cli -cm)",
-        "vcdm"       : "(cd vcdm; yml2vocab -cm)",
-        "jsr-vcdm"   : "(cd vcdm; deno run -A jsr:@iherman/yml2vocab/cli -cm)",
+        "update"      : "deno -r jsr:@iherman/yml2vocab",
+        "hidden"      : "(cd hidden; yml2vocab -c)",
+        "jsr-hidden"  : "(cd hidden; deno run -A jsr:@iherman/yml2vocab/cli -c)",
+        "di"          : "(cd di; yml2vocab -m)",
+        "jsr-di"      : "(cd di; deno run -A jsr:@iherman/yml2vocab/cli -m)",
+        "did"         : "(cd did; yml2vocab -c)",
+        "jsr-did"     : "(cd did; deno run -A jsr:@iherman/yml2vocab/cli -c)",
+        "re"          : "(cd re; yml2vocab -cm)",
+        "jsr-re"      : "(cd re; deno run -A jsr:@iherman/yml2vocab/cli -cm)",
+        "sl"          : "(cd sl; yml2vocab -cm)",
+        "jsr-sl"      : "(cd sl; deno run -A jsr:@iherman/yml2vocab/cli -cm)",
+        "fd"          : "(cd fd; yml2vocab -cm)",
+        "jsr-fd"      : "(cd fd; deno run -A jsr:@iherman/yml2vocab/cli -cm)",
+        "vcdm"        : "(cd vcdm; yml2vocab -cm)",
+        "jsr-vcdm"    : "(cd vcdm; deno run -A jsr:@iherman/yml2vocab/cli -cm)",
+        "refresh-jsr" : "(/bin/rm deno.lock; cd vcdm; deno run --minimum-dependency-age=0 --reload=jsr:@iherman/yml2vocab -A jsr:@iherman/yml2vocab/cli -cm)"
     }
 }

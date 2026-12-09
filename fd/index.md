@@ -1,4 +1,4 @@
-# Forgery Defence Vocabulary
+# Forgery Defense Vocabulary
 
 - [In HTML+RDFa](./vocabulary.html)
 - [In Turtle](./vocabulary.ttl)
@@ -6,4 +6,4 @@
 - [Generated context file](./vocabulary.context.jsonld)
 - [Generated mermaid file](./vocabulary.mmd)
 
-Latest change: 2026-11-24
+Latest change: 2026-12-09

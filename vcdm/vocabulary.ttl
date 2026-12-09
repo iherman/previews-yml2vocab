@@ -18,7 +18,7 @@ cred: a owl:Ontology ;
     dc:title """Verifiable Credentials Vocabulary v2.1"""@en ;
     dc:description """RDFS [[RDF-SCHEMA]] vocabulary used by the Verifiable Credentials [[vc-data-model-2.1]]"""^^rdf:HTML ;
     rdfs:seeAlso <https://www.w3.org/TR/vc-data-model-2.1/> ;
-    dc:date "2026-11-30"^^xsd:date ;
+    dc:date "2026-12-09"^^xsd:date ;
 .
 
 # Property definitions
@@ -191,8 +191,8 @@ cred:CredentialStatus a rdfs:Class ;
 
 cred:ConfidenceMethod a rdfs:Class ;
     rdfs:label "Confidence method" ;
-    rdfs:isDefinedBy <https://www.w3.org/TR/vc-confidence-method/#dfn-confidencemethod>, <https://www.w3.org/2018/credentials#> ;
-    vs:term_status "stable" ;
+    rdfs:isDefinedBy <https://www.w3.org/TR/vc-data-model-2.1/#bc-confidence-method>, <https://www.w3.org/2018/credentials#> ;
+    vs:term_status "reserved" ;
 .
 
 cred:EnvelopedVerifiableCredential a rdfs:Class ;
@@ -229,8 +229,8 @@ cred:RefreshService a rdfs:Class ;
 
 cred:RenderMethod a rdfs:Class ;
     rdfs:label "Render method" ;
-    rdfs:isDefinedBy <https://www.w3.org/TR/vc-render-method/#the-rendermethod-property>, <https://www.w3.org/2018/credentials#> ;
-    vs:term_status "stable" ;
+    rdfs:isDefinedBy <https://www.w3.org/TR/vc-data-model-2.1/#bc-render-method>, <https://www.w3.org/2018/credentials#> ;
+    vs:term_status "reserved" ;
 .
 
 cred:TermsOfUse a rdfs:Class ;
