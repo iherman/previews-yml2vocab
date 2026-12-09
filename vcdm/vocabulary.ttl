@@ -191,8 +191,8 @@ cred:CredentialStatus a rdfs:Class ;
 
 cred:ConfidenceMethod a rdfs:Class ;
     rdfs:label "Confidence method" ;
-    rdfs:isDefinedBy <https://www.w3.org/TR/vc-data-model-2.1/#bc-confidence-method>, <https://www.w3.org/2018/credentials#> ;
-    vs:term_status "reserved" ;
+    rdfs:isDefinedBy <https://www.w3.org/TR/vc-confidence-method/#dfn-confidencemethod>, <https://www.w3.org/2018/credentials#> ;
+    vs:term_status "stable" ;
 .
 
 cred:EnvelopedVerifiableCredential a rdfs:Class ;
@@ -229,8 +229,8 @@ cred:RefreshService a rdfs:Class ;
 
 cred:RenderMethod a rdfs:Class ;
     rdfs:label "Render method" ;
-    rdfs:isDefinedBy <https://www.w3.org/TR/vc-data-model-2.1/#bc-render-method>, <https://www.w3.org/2018/credentials#> ;
-    vs:term_status "reserved" ;
+    rdfs:isDefinedBy <https://www.w3.org/TR/vc-render-method/#the-rendermethod-property>, <https://www.w3.org/2018/credentials#> ;
+    vs:term_status "stable" ;
 .
 
 cred:TermsOfUse a rdfs:Class ;
