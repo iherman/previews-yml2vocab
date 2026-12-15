@@ -10,7 +10,7 @@
     }
 }%%
 classDiagram
-    direction LR
+    direction TB
     accTitle: Verifiable Credentials Vocabulary v2.1
     accDescr {
         Mermaid representation of the vocabulary, see the non-visual structure of the diagram
@@ -30,7 +30,6 @@ classDiagram
     }
     class JsonSchemaCredential {}
     class RefreshService {}
-    class RenderMethod {}
     class TermsOfUse {}
     class VerifiableCredential {
         credentialSubject : URL
@@ -48,10 +47,23 @@ classDiagram
         holder : URL
         proof : URL
     }
+    class RenderMethod {}
+    class SuiteRenderMethod {
+        renderSuite : string
+        renderProperty : string
+        payload : URL
+        description
+        name
+    }
+    class RenderSuiteRange {}
+    class summary ["summary (Individual)"] {}
+    class html ["html (Individual)"] {}
+    class static ["static (Individual)"] {}
 
 
     JsonSchema --|> CredentialSchema : subClassOf
     JsonSchemaCredential --|> VerifiableCredential : subClassOf
+    SuiteRenderMethod --|> RenderMethod : subClassOf
 
     VerifiableCredential --> CredentialSchema : credentialSchema
     VerifiableCredential --> CredentialStatus : credentialStatus
@@ -62,6 +74,9 @@ classDiagram
     VerifiableCredential --> TermsOfUse : termsOfUse
     VerifiablePresentation --> VerifiableCredentialGraph : verifiableCredential
     VerifiablePresentation --> TermsOfUse : termsOfUse
+    summary ..> RenderSuiteRange : type
+    html ..> RenderSuiteRange : type
+    static ..> RenderSuiteRange : type
 
     VerifiableCredentialGraph ..> VerifiableCredential : graph containment
     VerifiableCredentialGraph ..> EnvelopedVerifiableCredential : graph containment

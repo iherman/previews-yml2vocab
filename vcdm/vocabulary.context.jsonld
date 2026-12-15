@@ -133,6 +133,35 @@
       "@id": "https://www.w3.org/2018/credentials#JsonSchema"
     },
     "JsonSchemaCredential": "https://www.w3.org/2018/credentials#JsonSchemaCredential",
+    "RenderMethod": "https://www.w3.org/2018/credentials#RenderMethod",
+    "SuiteRenderMethod": {
+      "@context": {
+        "@protected": true,
+        "description": "https://schema.org/description",
+        "id": "@id",
+        "name": "https://schema.org/name",
+        "payload": {
+          "@id": "https://www.w3.org/2018/credentials#payload",
+          "@type": "@id"
+        },
+        "renderProperty": {
+          "@container": "@set",
+          "@id": "https://www.w3.org/2018/credentials#renderProperty",
+          "@type": "http://www.w3.org/2001/XMLSchema#string"
+        },
+        "renderSuite": {
+          "@context": {
+            "html": "https://www.w3.org/2018/credentials#html",
+            "static": "https://www.w3.org/2018/credentials#static",
+            "summary": "https://www.w3.org/2018/credentials#summary"
+          },
+          "@id": "https://www.w3.org/2018/credentials#renderSuite",
+          "@type": "@vocab"
+        },
+        "type": "@type"
+      },
+      "@id": "https://www.w3.org/2018/credentials#SuiteRenderMethod"
+    },
     "VerifiableCredential": {
       "@context": {
         "@protected": true,

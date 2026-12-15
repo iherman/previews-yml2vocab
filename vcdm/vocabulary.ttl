@@ -18,7 +18,7 @@ cred: a owl:Ontology ;
     dc:title """Verifiable Credentials Vocabulary v2.1"""@en ;
     dc:description """RDFS [[RDF-SCHEMA]] vocabulary used by the Verifiable Credentials [[vc-data-model-2.1]]"""^^rdf:HTML ;
     rdfs:seeAlso <https://www.w3.org/TR/vc-data-model-2.1/> ;
-    dc:date "2026-12-09"^^xsd:date ;
+    dc:date "2026-12-15"^^xsd:date ;
 .
 
 # Property definitions
@@ -125,14 +125,6 @@ cred:refreshService a rdf:Property, owl:ObjectProperty ;
     vs:term_status "stable" ;
 .
 
-cred:renderMethod a rdf:Property, owl:ObjectProperty ;
-    rdfs:domain cred:VerifiableCredential ;
-    rdfs:range cred:RenderMethod ;
-    rdfs:label "Render method" ;
-    rdfs:isDefinedBy <https://www.w3.org/TR/vc-render-method/#the-rendermethod-property>, <https://www.w3.org/2018/credentials#> ;
-    vs:term_status "stable" ;
-.
-
 cred:relatedResource a rdf:Property, owl:ObjectProperty ;
     rdfs:domain cred:VerifiableCredential ;
     rdfs:label "Related resource" ;
@@ -167,6 +159,37 @@ cred:verifiableCredential a rdf:Property, owl:ObjectProperty ;
     rdfs:range cred:VerifiableCredentialGraph ;
     rdfs:label "Verifiable credential graph" ;
     rdfs:isDefinedBy <https://www.w3.org/TR/vc-data-model-2.1/#defn-verifiableCredential>, <https://www.w3.org/2018/credentials#> ;
+    vs:term_status "stable" ;
+.
+
+cred:renderMethod a rdf:Property, owl:ObjectProperty ;
+    rdfs:domain cred:VerifiableCredential ;
+    rdfs:range cred:RenderMethod ;
+    rdfs:label "Render method" ;
+    rdfs:isDefinedBy <https://www.w3.org/TR/vc-render-method/#the-rendermethod-property>, <https://www.w3.org/2018/credentials#> ;
+    vs:term_status "stable" ;
+.
+
+cred:renderSuite a rdf:Property ;
+    rdfs:domain cred:SuiteRenderMethod ;
+    rdfs:range xsd:string, cred:RenderSuiteRange ;
+    rdfs:label "Render suite" ;
+    rdfs:isDefinedBy <https://www.w3.org/TR/vc-render-method/#:~:text=the%20value%20SuiteRenderMethod.-,renderSuite,-A%20REQUIRED%20string>, <https://www.w3.org/2018/credentials#> ;
+    vs:term_status "stable" ;
+.
+
+cred:renderProperty a rdf:Property, owl:DatatypeProperty ;
+    rdfs:domain cred:SuiteRenderMethod ;
+    rdfs:range xsd:string ;
+    rdfs:label "Render property" ;
+    rdfs:isDefinedBy <https://www.w3.org/TR/vc-render-method/#:~:text=Model%20v2.1%20specification.-,renderProperty,-An%20OPTIONAL%20list>, <https://www.w3.org/2018/credentials#> ;
+    vs:term_status "stable" ;
+.
+
+cred:payload a rdf:Property, owl:ObjectProperty ;
+    rdfs:domain cred:SuiteRenderMethod ;
+    rdfs:label "Payload" ;
+    rdfs:isDefinedBy <https://www.w3.org/TR/vc-render-method/#:~:text=method%20is%20used.-,payload,-An%20OPTIONAL%20URL>, <https://www.w3.org/2018/credentials#> ;
     vs:term_status "stable" ;
 .
 
@@ -227,12 +250,6 @@ cred:RefreshService a rdfs:Class ;
     vs:term_status "stable" ;
 .
 
-cred:RenderMethod a rdfs:Class ;
-    rdfs:label "Render method" ;
-    rdfs:isDefinedBy <https://www.w3.org/TR/vc-render-method/#the-rendermethod-property>, <https://www.w3.org/2018/credentials#> ;
-    vs:term_status "stable" ;
-.
-
 cred:TermsOfUse a rdfs:Class ;
     rdfs:label "Terms of use" ;
     rdfs:isDefinedBy <https://www.w3.org/TR/vc-data-model-2.1/#bc-terms-of-use>, <https://www.w3.org/2018/credentials#> ;
@@ -258,7 +275,46 @@ cred:VerifiablePresentation a rdfs:Class ;
     vs:term_status "stable" ;
 .
 
+cred:RenderMethod a rdfs:Class ;
+    rdfs:label "Render method" ;
+    rdfs:isDefinedBy <https://www.w3.org/TR/vc-render-method/#the-rendermethod-property>, <https://www.w3.org/2018/credentials#> ;
+    vs:term_status "stable" ;
+.
 
+cred:SuiteRenderMethod a rdfs:Class ;
+    rdfs:subClassOf cred:RenderMethod ;
+    rdfs:label "Suite Render method" ;
+    rdfs:isDefinedBy <hhttps://www.w3.org/TR/vc-render-method/#suiterendermethod>, <https://www.w3.org/2018/credentials#> ;
+    vs:term_status "stable" ;
+.
+
+cred:RenderSuiteRange a rdfs:Class ;
+    rdfs:label "Render suite range" ;
+    rdfs:comment """<div>The range of possible values for the <code>cred:renderSuite</code> property. This is an open enumeration: values beyond those specified in this vocabulary may also be valid.</div>"""^^rdf:HTML ;
+    rdfs:isDefinedBy <https://www.w3.org/2018/credentials#> ;
+    vs:term_status "stable" ;
+.
+
+
+
+# Definitions of individuals
+cred:summary a cred:RenderSuiteRange ;
+    rdfs:label "Summary" ;
+    rdfs:isDefinedBy <https://www.w3.org/2018/credentials#> ;
+    vs:term_status "stable" ;
+.
+
+cred:html a cred:RenderSuiteRange ;
+    rdfs:label "Html" ;
+    rdfs:isDefinedBy <https://www.w3.org/2018/credentials#> ;
+    vs:term_status "stable" ;
+.
+
+cred:static a cred:RenderSuiteRange ;
+    rdfs:label "Static" ;
+    rdfs:isDefinedBy <https://www.w3.org/2018/credentials#> ;
+    vs:term_status "stable" ;
+.
 
 # Definitions of datatypes
 cred:sriString a rdfs:Datatype ;
@@ -270,7 +326,7 @@ cred:sriString a rdfs:Datatype ;
 .
 
 # Context files and their mentions
-<https://www.w3.org/ns/credentials/v2.1rc1> a jsonld:Context ;
+<https://www.w3.org/ns/credentials/v2.1rc2> a jsonld:Context ;
     schema:mentions
         bsl:BitstringStatusList,
         bsl:BitstringStatusListCredential,
@@ -289,6 +345,8 @@ cred:sriString a rdfs:Datatype ;
         cred:EnvelopedVerifiablePresentation,
         cred:JsonSchema,
         cred:JsonSchemaCredential,
+        cred:RenderMethod,
+        cred:SuiteRenderMethod,
         cred:VerifiableCredential,
         cred:VerifiablePresentation,
         cred:confidenceMethod,
@@ -301,9 +359,12 @@ cred:sriString a rdfs:Datatype ;
         cred:holder,
         cred:issuer,
         cred:jsonSchema,
+        cred:payload,
         cred:refreshService,
         cred:relatedResource,
         cred:renderMethod,
+        cred:renderProperty,
+        cred:renderSuite,
         cred:termsOfUse,
         cred:validFrom,
         cred:validUntil,
