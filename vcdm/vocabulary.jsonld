@@ -66,7 +66,7 @@
       "@type": "http://www.w3.org/1999/02/22-rdf-syntax-ns#HTML"
     },
     "rdfs:seeAlso": "https://www.w3.org/TR/vc-data-model-2.1/",
-    "dc:date": "2026-12-15"
+    "dc:date": "2026-12-16"
   }, {
     "@id": "cred:credentialSchema",
     "@type": ["rdf:Property", "owl:ObjectProperty"],
@@ -335,7 +335,7 @@
     "@id": "cred:RenderMethod",
     "@type": "rdfs:Class",
     "rdfs:label": "Render method",
-    "rdfs:isDefinedBy": ["https://www.w3.org/TR/vc-render-method/#the-rendermethod-property", "https://www.w3.org/2018/credentials#"],
+    "rdfs:isDefinedBy": ["https://www.w3.org/TR/vc-data-model-2.1/#:~:text=the%20credentialRefresh%20property.-,RenderMethod,-Serves%20as%20a", "https://www.w3.org/2018/credentials#"],
     "vs:term_status": "stable"
   }, {
     "@id": "cred:SuiteRenderMethod",
