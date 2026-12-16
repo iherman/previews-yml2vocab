@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <title>Render Method Summary Vocabulary</title>
+    <script class="remove" src="https://www.w3.org/Tools/respec/respec-w3c"></script>
+    <script>
+        function remove_status_remark() {
+            const sotd = document.getElementById("sotd");
+            const p = sotd.getElementsByTagName('p')[0];
+            sotd.removeChild(p);
+        }
+
+    </script>
+    <script class="remove">
+        var respecConfig = {
+            specStatus: "base",
+            shortName: "ns/credentials/render-method/summary",
+            thisVersion: "https://www.w3.org/ns/credentials/render-method/summary",
+            doJsonLd: true,
+            editors: [{
+                name: "Dmitri Zagidulin",
+                url: "https://www.linkedin.com/in/dzagidulin/",
+                company: "MIT Digital Credentials Consortium",
+                companyURL: "https://digitalcredentials.mit.edu/",
+                w3cid: 86708
+            }, {
+                name: "Manu Sporny",
+                url: "https://www.linkedin.com/in/manusporny/",
+                company: "Digital Bazaar",
+                companyURL: "https://digitalbazaar.com/",
+                w3cid: 41758
+            }, {
+                name: "Patrick St. Louis",
+                url: "https://www.linkedin.com/in/patrick-stlouis/",
+                company: "Open Security and Identity",
+                companyURL: "https://opsecid.ca/",
+                w3cid: 162334
+            }],
+            alternateFormats: [{
+                    uri: "vocabulary.ttl",
+                    label: "Turtle"
+                },
+                {
+                    uri: "vocabulary.jsonld",
+                    label: "JSON-LD"
+                }
+            ],
+            postProcess: [remove_status_remark],
+            inlineCSS: true,
+            doRDFa: false,
+            noIDLIn: true,
+            noLegacyStyle: false
+        };
+
+    </script>
+    <style type="text/css">
+        dl.terms dt {
+            float: left;
+            clear: left;
+            width: 10vw;
+        }
+
+        dl.terms dd {
+            margin-left: 15vw;
+        }
+
+        dl.terms dd:after {
+            content: '';
+            display: block;
+            clear: both;
+            margin-bottom: 5px;
+        }
+
+        table.rdfs-definition td {
+            vertical-align: top;
+            margin-right: 2em;
+        }
+
+        .bold {
+            font-weight: bold;
+        }
+
+        /* code {
+        color: red;
+      } */
+
+        .term_definitions section {
+            border-bottom-style: solid;
+            border-bottom-width: 1px;
+            border-bottom-color: darkgrey;
+        }
+
+        .annoy {
+            background: hsla(40, 100%, 50%, 0.95);
+            color: black;
+            padding: .75em 1em;
+            border: red;
+            border-style: solid none;
+            box-shadow: 0 2px 8px black;
+            text-align: center;
+        }
+
+        details.desc {
+            margin-top: -2.5rem !important;
+            margin-left: 3rem !important;
+        }
+
+        details.explanation,
+        details.desc {
+            background-color: rgb(245, 245, 245);
+            border-left: 0.3em solid rgb(200, 200, 200);
+            padding: 0.3em;
+        }
+
+        details.explanation>summary,
+        details.desc>summary {
+            font-size: small;
+            text-align: left;
+            font-weight: normal !important;
+            font-style: italic;
+        }
+
+        figure svg {
+            max-width: 100%;
+            margin: auto;
+            height: auto;
+        }
+
+    </style>
+    <link href="vocabulary.jsonld" rel="alternate" type="application/ld+json">
+    <link href="vocabulary.ttl" rel="alternate" type="text/turtle">
+</head>
+
+<body>
+    <section id="abstract">
+        <p>This document describes the <span property="dc:title" id="title">Render Method Summary Vocabulary</span>, i.e.,
+            the <span property="dc:description" id="description">RDFS [[rdf-schema]] defined by the [[[?vc-render-method]]] [[?vc-render-method]] specification for the `summary`
+                render suite.</span>.
+        </p>
+        <p>Alternate versions of the vocabulary definition exist in
+            <a rel="alternate" id="alt-turtle" href="vocabulary.ttl">Turtle</a> and
+            <a rel="alternate" id="alt-jsonld" href="vocabulary.jsonld">JSON-LD</a>.
+        </p>
+        <dl>
+            <dt>Published:</dt>
+            <dd><time property="dc:date" id="time">2026-12-16</time></dd>
+            <dt>Version Info:</dt>
+            <dd>1.0</dd>
+            <dt id="see_also">See Also: <a href="https://www.w3.org/TR/vc-render-method/">https://www.w3.org/TR/vc-render-method/</a></dt>
+        </dl>
+    </section>
+    <section id="sotd">
+        <p>
+            This vocabulary has been defined by the <a href="https://www.w3.org/groups/wg/vc/">W3C Verifiable
+                Credentials Working Group</a> and provides
+            the official RDFS vocabulary for <a href="https://www.w3.org/TR/vc-render-method/">Verifiable Credential Render Method</a> specification.
+            Comments regarding this document are welcome. Please file issues
+            directly on <a href="https://github.com/w3c/vc-render-method/issues/">GitHub</a>, or send them to
+            <a href="mailto:public-vc-comments@w3.org">public-vc-comments@w3.org</a>
+            (<a href="mailto:public-vc-comments-request@w3.org?subject=subscribe">subscribe</a>,
+            <a href="https://lists.w3.org/Archives/Public/public-vc-comments/">archives</a>).
+        </p>
+    </section>
+    <section>
+        <h2>Namespaces</h2>
+        <p>This specification makes use of the following namespaces:</p>
+        <dl class="terms" id="namespaces">
+            <dt><code>summary</code></dt>
+            <dd><code>https://www.w3.org/ns/credentials/render-method/summary#</code></dd>
+            <dt><code>sch</code></dt>
+            <dd><code>https://schema.org/</code></dd>
+            <dt><code>dc</code></dt>
+            <dd><code>http://purl.org/dc/terms/</code></dd>
+            <dt><code>owl</code></dt>
+            <dd><code>http://www.w3.org/2002/07/owl#</code></dd>
+            <dt><code>rdf</code></dt>
+            <dd><code>http://www.w3.org/1999/02/22-rdf-syntax-ns#</code></dd>
+            <dt><code>rdfs</code></dt>
+            <dd><code>http://www.w3.org/2000/01/rdf-schema#</code></dd>
+            <dt><code>xsd</code></dt>
+            <dd><code>http://www.w3.org/2001/XMLSchema#</code></dd>
+        </dl>
+    </section>
+
+    <section>
+        <h2>Context files</h2>
+        <p>The following <a data-cite="json-ld11#the-context">JSON-LD context</a> files may be used for the terms defined in this specification:</p>
+
+        <dl class="terms" id="contexts">
+            <li><a href="https://www.w3.org/ns/credentials/render-method/summary/v1rc1"><code>https://www.w3.org/ns/credentials/render-method/summary/v1rc1</code></a>
+                <details>
+                    <summary>term list</summary>
+                    <ul>
+                        <li><a href="#label"><code>label<code></code></code></a></li>
+                        <li><a href="#2b7079413f75cd55cc9e96a1d5022b16150f802784f25b95006fbfc735e79166"><code>description<code></code></code></a></li>
+                        <li><a href="#edee3caf434e4e47dba7c8e262a98ab19d50b16125bc3ac9df7cbff212e435e8"><code>name<code></code></code></a></li>
+                        <li><a href="#Image"><code>Image<code></code></code></a></li>
+                        <li><a href="#ObjectSummary"><code>ObjectSummary<code></code></code></a></li>
+                        <li><a href="#accentColor"><code>accentColor<code></code></code></a></li>
+                        <li><a href="#data"><code>data<code></code></code></a></li>
+                        <li><a href="#field"><code>field<code></code></code></a></li>
+                        <li><a href="#icon"><code>icon<code></code></code></a></li>
+                        <li><a href="#jsonPointer"><code>jsonPointer<code></code></code></a></li>
+                        <li><a href="#primaryColor"><code>primaryColor<code></code></code></a></li>
+                        <li><a href="#theme"><code>theme<code></code></code></a></li>
+                    </ul>
+                </details>
+            </li>
+        </dl>
+    </section>
+
+    <section id="term_definitions">
+        <h1>Term definitions</h1>
+
+        <section id="class_definitions" class="term_definitions">
+            <h2>Class definitions</h2>
+            <p>The following are class definitions in the <code>summary</code> namespace.</p>
+            <section id="ObjectSummary">
+                <h4><code>ObjectSummary</code></h4>
+                <p><em>Object Summary</em></p>
+                <p>See the <a href="https://www.w3.org/TR/vc-render-method/#summary-object">formal definition of the term</a>.</p>
+                <div>A presentation "layer" that provides labels, colors, an icon, and a list of fields for data found in another JSON or JSON-LD document, typically a verifiable
+                    credential.</div>
+                <dl class="terms">
+                    <dt>Domain of:</dt>
+                    <dd><a href="#icon"><code>icon</code></a>, <a href="#theme"><code>theme</code></a>, <a href="#field"><code>field</code></a></dd>
+                </dl>
+                <dl class="terms">
+                    <dt>Relevant <code>@context</code>:</dt>
+                    <dd><a href="https://www.w3.org/ns/credentials/render-method/summary/v1rc1"><code>https://www.w3.org/ns/credentials/render-method/summary/v1rc1</code></a></dd>
+                </dl>
+            </section>
+            <section id="Image">
+                <h4><code>Image</code></h4>
+                <p><em>Image</em></p>
+                <p>See the <a href="https://www.w3.org/TR/vc-render-method/#summary-object">formal definition of the term</a>.</p>
+                <div>An icon or image, identified by a URL or a <code>data:</code> URL.</div>
+                <dl class="terms">
+                    <dt>Includes the range of:</dt>
+                    <dd><a href="#icon"><code>icon</code></a></dd>
+                </dl>
+                <dl class="terms">
+                    <dt>Relevant <code>@context</code>:</dt>
+                    <dd><a href="https://www.w3.org/ns/credentials/render-method/summary/v1rc1"><code>https://www.w3.org/ns/credentials/render-method/summary/v1rc1</code></a></dd>
+                </dl>
+            </section>
+            <section id="PointerObject">
+                <h4><code>PointerObject</code></h4>
+                <p><em>Pointer object</em></p>
+                <p>See the <a href="https://www.w3.org/TR/vc-render-method/#summary-object">formal definition of the term</a>.</p>
+                <div>The domain of the <code>pointerObject</code> property.</div>
+                <dl class="terms">
+                    <dt>Includes the range of:</dt>
+                    <dd><a href="#icon"><code>icon</code></a></dd>
+                    <dt>Domain of:</dt>
+                    <dd><a href="#jsonPointer"><code>jsonPointer</code></a></dd>
+                </dl>
+            </section>
+            <section id="Theme">
+                <h4><code>Theme</code></h4>
+                <p><em>Theme object</em></p>
+                <p>See the <a href="https://www.w3.org/TR/vc-render-method/#summary-object">formal definition of the term</a>.</p>
+                <dl class="terms">
+                    <dt>Range of:</dt>
+                    <dd><a href="#theme"><code>theme</code></a></dd>
+                    <dt>Domain of:</dt>
+                    <dd><a href="#primaryColor"><code>primaryColor</code></a>, <a href="#accentColor"><code>accentColor</code></a></dd>
+                </dl>
+            </section>
+            <section id="Field">
+                <h4><code>Field</code></h4>
+                <p><em>Field object</em></p>
+                <div>The domain of the <code>pointerObject</code> property.</div>
+                <dl class="terms">
+                    <dt>Range of:</dt>
+                    <dd><a href="#field"><code>field</code></a></dd>
+                </dl>
+            </section>
+        </section>
+
+        <section id="property_definitions" class="term_definitions">
+            <h2>Property definitions</h2>
+            <p>The following are property definitions in the <code>summary</code> namespace.</p>
+            <section id="2b7079413f75cd55cc9e96a1d5022b16150f802784f25b95006fbfc735e79166">
+                <h4><code>description</code></h4>
+                <p><em>description</em></p>
+                <p class="note">
+                    <b>This term is formally defined in another vocabulary</b>
+                    (as <a href="https://schema.org/description">sch:description</a>), but is frequently used with this vocabulary and has been
+                    included to aid readability of this document.
+                </p>
+                <dl class="terms">
+                    <dt>Relevant <code>@context</code>:</dt>
+                    <dd><a href="https://www.w3.org/ns/credentials/render-method/summary/v1rc1"><code>https://www.w3.org/ns/credentials/render-method/summary/v1rc1</code></a></dd>
+                </dl>
+            </section>
+            <section id="edee3caf434e4e47dba7c8e262a98ab19d50b16125bc3ac9df7cbff212e435e8">
+                <h4><code>name</code></h4>
+                <p><em>name</em></p>
+                <p class="note">
+                    <b>This term is formally defined in another vocabulary</b>
+                    (as <a href="https://schema.org/name">sch:name</a>), but is frequently used with this vocabulary and has been
+                    included to aid readability of this document.
+                </p>
+                <dl class="terms">
+                    <dt>Relevant <code>@context</code>:</dt>
+                    <dd><a href="https://www.w3.org/ns/credentials/render-method/summary/v1rc1"><code>https://www.w3.org/ns/credentials/render-method/summary/v1rc1</code></a></dd>
+                </dl>
+            </section>
+            <section id="icon">
+                <h4><code>icon</code></h4>
+                <p><em>Icon</em></p>
+                <p>See the <a href="https://www.w3.org/TR/vc-render-method/#summary-object">formal definition of the term</a>.</p>
+                <div>A URL or <code>data:</code> URL of an icon or image to display on an <a href="#ObjectSummary">Object Summary</a>, or a pointer object.</div>
+                <dl class="terms">
+                    <dt>Domain:</dt>
+                    <dd><a href="#ObjectSummary"><code>ObjectSummary</code></a></dd>
+                    <dt>Range:</dt>
+                    <dd><a href="#PointerObject"><code>PointerObject</code></a> ⊔&nbsp;<a href="#Image"><code>Image</code></a></dd>
+                </dl>
+                <dl class="terms">
+                    <dt>Relevant <code>@context</code>:</dt>
+                    <dd><a href="https://www.w3.org/ns/credentials/render-method/summary/v1rc1"><code>https://www.w3.org/ns/credentials/render-method/summary/v1rc1</code></a></dd>
+                </dl>
+            </section>
+            <section id="theme">
+                <h4><code>theme</code></h4>
+                <p><em>Theme</em></p>
+                <p>See the <a href="https://www.w3.org/TR/vc-render-method/#summary-object">formal definition of the term</a>.</p>
+                <div>The theme of an <a href="#ObjectSummary">Object Summary</a>.</div>
+                <dl class="terms">
+                    <dt>Domain:</dt>
+                    <dd><a href="#ObjectSummary"><code>ObjectSummary</code></a></dd>
+                    <dt>Range:</dt>
+                    <dd><a href="#Theme"><code>Theme</code></a></dd>
+                </dl>
+                <dl class="terms">
+                    <dt>Relevant <code>@context</code>:</dt>
+                    <dd><a href="https://www.w3.org/ns/credentials/render-method/summary/v1rc1"><code>https://www.w3.org/ns/credentials/render-method/summary/v1rc1</code></a></dd>
+                </dl>
+            </section>
+            <section id="primaryColor">
+                <h4><code>primaryColor</code></h4>
+                <p><em>Primary color</em></p>
+                <p>See the <a href="https://www.w3.org/TR/vc-render-method/#summary-object">formal definition of the term</a>.</p>
+                <div>The primary color, used for backgrounds and highlights, as an RGB hex string such as "#AABBCC", or a pointer object.</div>
+                <dl class="terms">
+                    <dt>Domain:</dt>
+                    <dd><a href="#Theme"><code>Theme</code></a></dd>
+                    <dt>Range:</dt>
+                    <dd><code>xsd:string</code></dd>
+                </dl>
+                <dl class="terms">
+                    <dt>Relevant <code>@context</code>:</dt>
+                    <dd><a href="https://www.w3.org/ns/credentials/render-method/summary/v1rc1"><code>https://www.w3.org/ns/credentials/render-method/summary/v1rc1</code></a></dd>
+                </dl>
+            </section>
+            <section id="accentColor">
+                <h4><code>accentColor</code></h4>
+                <p><em>Accent color</em></p>
+                <p>See the <a href="https://www.w3.org/TR/vc-render-method/#summary-object">formal definition of the term</a>.</p>
+                <div>The accent color, used for highlights and emphasis, as an RGB hex string such as "#AABBCC", or a pointer object.</div>
+                <dl class="terms">
+                    <dt>Domain:</dt>
+                    <dd><a href="#Theme"><code>Theme</code></a></dd>
+                    <dt>Range:</dt>
+                    <dd><code>xsd:string</code></dd>
+                </dl>
+                <dl class="terms">
+                    <dt>Relevant <code>@context</code>:</dt>
+                    <dd><a href="https://www.w3.org/ns/credentials/render-method/summary/v1rc1"><code>https://www.w3.org/ns/credentials/render-method/summary/v1rc1</code></a></dd>
+                </dl>
+            </section>
+            <section id="field">
+                <h4><code>field</code></h4>
+                <p><em>Field property</em></p>
+                <p>See the <a href="https://www.w3.org/TR/vc-render-method/#summary-object">formal definition of the term</a>.</p>
+                <div>The ordered fields of an <a href="#ObjectSummary">Object Summary</a>. In JSON-LD the term is an ordered list.</div>
+                <dl class="terms">
+                    <dt>Domain:</dt>
+                    <dd><a href="#ObjectSummary"><code>ObjectSummary</code></a></dd>
+                    <dt>Range:</dt>
+                    <dd>List containing <a href="#Field"><code>Field</code></a>
+                        <p>In a JSON-LD representation, values to this property are supposed to be represented in the form of a JSON array, even if there is just a single value.
+                        </p>
+                    </dd>
+                </dl>
+                <dl class="terms">
+                    <dt>Relevant <code>@context</code>:</dt>
+                    <dd><a href="https://www.w3.org/ns/credentials/render-method/summary/v1rc1"><code>https://www.w3.org/ns/credentials/render-method/summary/v1rc1</code></a></dd>
+                </dl>
+            </section>
+            <section id="label">
+                <h4><code>label</code></h4>
+                <p><em>Label</em></p>
+                <div>The label of a field. The value is a string or one or more language value objects.</div>
+                <p class="note">
+                    <b>This term is formally defined in another vocabulary</b>
+                    (as <a href="http://www.w3.org/2000/01/rdf-schema#label">rdfs:label</a>), but is frequently used with this vocabulary and has been
+                    included to aid readability of this document.
+                </p>
+                <p>In the generated JSON-LD context file this term appears as "<code>label</code>".</p>
+                <dl class="terms">
+                    <dt>Relevant <code>@context</code>:</dt>
+                    <dd><a href="https://www.w3.org/ns/credentials/render-method/summary/v1rc1"><code>https://www.w3.org/ns/credentials/render-method/summary/v1rc1</code></a></dd>
+                </dl>
+            </section>
+            <section id="data">
+                <h4><code>data</code></h4>
+                <p><em>Data</em></p>
+                <p>See the <a href="https://www.w3.org/TR/vc-render-method/#summary-object">formal definition of the term</a>.</p>
+                <div>The value that a field resolved to when the summary was rendered.</div>
+                <dl class="terms">
+                    <dt>Relevant <code>@context</code>:</dt>
+                    <dd><a href="https://www.w3.org/ns/credentials/render-method/summary/v1rc1"><code>https://www.w3.org/ns/credentials/render-method/summary/v1rc1</code></a></dd>
+                </dl>
+            </section>
+            <section id="jsonPointer">
+                <h4><code>jsonPointer</code></h4>
+                <p><em>JSON Pointer</em></p>
+                <p>See the <a href="https://www.w3.org/TR/vc-render-method/#summary-object">formal definition of the term</a>.</p>
+                <div>A JSON Pointer [[RFC6901]] that references a value in the document being summarized.</div>
+                <dl class="terms">
+                    <dt>Domain:</dt>
+                    <dd><a href="#PointerObject"><code>PointerObject</code></a></dd>
+                    <dt>Range:</dt>
+                    <dd><code>xsd:string</code></dd>
+                </dl>
+                <dl class="terms">
+                    <dt>Relevant <code>@context</code>:</dt>
+                    <dd><a href="https://www.w3.org/ns/credentials/render-method/summary/v1rc1"><code>https://www.w3.org/ns/credentials/render-method/summary/v1rc1</code></a></dd>
+                </dl>
+            </section>
+        </section>
+
+
+    </section>
+
+
+    <!-- <section class="appendix" id="vocabulary-diagram-alt" style="visibility: hidden">
+            <h2>Image Description</h2>
+            <p>Whatever the right thing about the image is</p>
+        </section> -->
+
+
+</body>
+
+</html>

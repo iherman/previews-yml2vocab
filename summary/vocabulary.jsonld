@@ -1,0 +1,202 @@
+{
+  "@context": {
+    "summary": "https://www.w3.org/ns/credentials/render-method/summary#",
+    "sch": "https://schema.org/",
+    "dc": "http://purl.org/dc/terms/",
+    "owl": "http://www.w3.org/2002/07/owl#",
+    "rdf": "http://www.w3.org/1999/02/22-rdf-syntax-ns#",
+    "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
+    "xsd": "http://www.w3.org/2001/XMLSchema#",
+    "vs": "http://www.w3.org/2003/06/sw-vocab-status/ns#",
+    "schema": "http://schema.org/",
+    "jsonld": "http://www.w3.org/ns/json-ld#",
+    "dc:date": {
+      "@type": "xsd:date"
+    },
+    "rdfs:domain": {
+      "@type": "@id"
+    },
+    "rdfs:range": {
+      "@type": "@id"
+    },
+    "rdfs:seeAlso": {
+      "@type": "@id"
+    },
+    "rdfs:subClassOf": {
+      "@type": "@id"
+    },
+    "rdfs:subPropertyOf": {
+      "@type": "@id"
+    },
+    "rdfs:isDefinedBy": {
+      "@type": "@id"
+    },
+    "owl:oneOf": {
+      "@container": "@list",
+      "@type": "@vocab"
+    },
+    "owl:deprecated": {
+      "@type": "xsd:boolean"
+    },
+    "owl:inverseOf": {
+      "@type": "@vocab"
+    },
+    "owl:unionOf": {
+      "@container": "@list",
+      "@type": "@vocab"
+    },
+    "mentions": {
+      "@id": "schema:mentions",
+      "@type": "@id"
+    }
+  },
+  "@included": [{
+    "@id": "https://www.w3.org/ns/credentials/render-method/summary#",
+    "@type": "owl:Ontology",
+    "dc:title": {
+      "@value": "Render Method Summary Vocabulary",
+      "@language": "en"
+    },
+    "dc:description": {
+      "@value": "RDFS [[rdf-schema]] defined by the [[[?vc-render-method]]] [[?vc-render-method]] specification for the `summary` render suite.",
+      "@type": "http://www.w3.org/1999/02/22-rdf-syntax-ns#HTML"
+    },
+    "rdfs:seeAlso": "https://www.w3.org/TR/vc-render-method/",
+    "dc:date": "2026-12-16"
+  }, {
+    "@id": "summary:icon",
+    "@type": ["rdf:Property", "owl:ObjectProperty"],
+    "rdfs:domain": "summary:ObjectSummary",
+    "rdfs:range": {
+      "@type": "ows:Class",
+      "owl:unionOf": ["summary:PointerObject", "summary:Image"]
+    },
+    "rdfs:label": "Icon",
+    "rdfs:comment": {
+      "@value": "<div>A URL or <code>data:</code> URL of an icon or image to display on an <a href=\"#ObjectSummary\">Object Summary</a>, or a pointer object.</div>",
+      "@type": "http://www.w3.org/1999/02/22-rdf-syntax-ns#HTML"
+    },
+    "rdfs:isDefinedBy": ["https://www.w3.org/TR/vc-render-method/#summary-object", "https://www.w3.org/ns/credentials/render-method/summary#"],
+    "vs:term_status": "stable"
+  }, {
+    "@id": "summary:theme",
+    "@type": ["rdf:Property", "owl:ObjectProperty"],
+    "rdfs:domain": "summary:ObjectSummary",
+    "rdfs:range": "summary:Theme",
+    "rdfs:label": "Theme",
+    "rdfs:comment": {
+      "@value": "<div>The theme of an <a href=\"#ObjectSummary\">Object Summary</a>.</div>",
+      "@type": "http://www.w3.org/1999/02/22-rdf-syntax-ns#HTML"
+    },
+    "rdfs:isDefinedBy": ["https://www.w3.org/TR/vc-render-method/#summary-object", "https://www.w3.org/ns/credentials/render-method/summary#"],
+    "vs:term_status": "stable"
+  }, {
+    "@id": "summary:primaryColor",
+    "@type": ["rdf:Property", "owl:DatatypeProperty"],
+    "rdfs:domain": "summary:Theme",
+    "rdfs:range": "xsd:string",
+    "rdfs:label": "Primary color",
+    "rdfs:comment": {
+      "@value": "<div>The primary color, used for backgrounds and highlights, as an RGB hex string such as \"#AABBCC\", or a pointer object.</div>",
+      "@type": "http://www.w3.org/1999/02/22-rdf-syntax-ns#HTML"
+    },
+    "rdfs:isDefinedBy": ["https://www.w3.org/TR/vc-render-method/#summary-object", "https://www.w3.org/ns/credentials/render-method/summary#"],
+    "vs:term_status": "stable"
+  }, {
+    "@id": "summary:accentColor",
+    "@type": ["rdf:Property", "owl:DatatypeProperty"],
+    "rdfs:domain": "summary:Theme",
+    "rdfs:range": "xsd:string",
+    "rdfs:label": "Accent color",
+    "rdfs:comment": {
+      "@value": "<div>The accent color, used for highlights and emphasis, as an RGB hex string such as \"#AABBCC\", or a pointer object.</div>",
+      "@type": "http://www.w3.org/1999/02/22-rdf-syntax-ns#HTML"
+    },
+    "rdfs:isDefinedBy": ["https://www.w3.org/TR/vc-render-method/#summary-object", "https://www.w3.org/ns/credentials/render-method/summary#"],
+    "vs:term_status": "stable"
+  }, {
+    "@id": "summary:field",
+    "@type": ["rdf:Property", "owl:ObjectProperty"],
+    "rdfs:domain": "summary:ObjectSummary",
+    "rdfs:range": "rdf:List",
+    "rdfs:label": "Field property",
+    "rdfs:comment": {
+      "@value": "<div>The ordered fields of an <a href=\"#ObjectSummary\">Object Summary</a>. In JSON-LD the term is an ordered list.</div>",
+      "@type": "http://www.w3.org/1999/02/22-rdf-syntax-ns#HTML"
+    },
+    "rdfs:isDefinedBy": ["https://www.w3.org/TR/vc-render-method/#summary-object", "https://www.w3.org/ns/credentials/render-method/summary#"],
+    "vs:term_status": "stable"
+  }, {
+    "@id": "summary:data",
+    "@type": "rdf:Property",
+    "rdfs:label": "Data",
+    "rdfs:comment": {
+      "@value": "<div>The value that a field resolved to when the summary was rendered.</div>",
+      "@type": "http://www.w3.org/1999/02/22-rdf-syntax-ns#HTML"
+    },
+    "rdfs:isDefinedBy": ["https://www.w3.org/TR/vc-render-method/#summary-object", "https://www.w3.org/ns/credentials/render-method/summary#"],
+    "vs:term_status": "stable"
+  }, {
+    "@id": "summary:jsonPointer",
+    "@type": ["rdf:Property", "owl:DatatypeProperty"],
+    "rdfs:domain": "summary:PointerObject",
+    "rdfs:range": "xsd:string",
+    "rdfs:label": "JSON Pointer",
+    "rdfs:comment": {
+      "@value": "<div>A JSON Pointer [[RFC6901]] that references a value in the document being summarized.</div>",
+      "@type": "http://www.w3.org/1999/02/22-rdf-syntax-ns#HTML"
+    },
+    "rdfs:isDefinedBy": ["https://www.w3.org/TR/vc-render-method/#summary-object", "https://www.w3.org/ns/credentials/render-method/summary#"],
+    "vs:term_status": "stable"
+  }, {
+    "@id": "summary:ObjectSummary",
+    "@type": "rdfs:Class",
+    "rdfs:label": "Object Summary",
+    "rdfs:comment": {
+      "@value": "<div>A presentation \"layer\" that provides labels, colors, an icon, and a list of fields for data found in another JSON or JSON-LD document, typically a verifiable credential.</div>",
+      "@type": "http://www.w3.org/1999/02/22-rdf-syntax-ns#HTML"
+    },
+    "rdfs:isDefinedBy": ["https://www.w3.org/TR/vc-render-method/#summary-object", "https://www.w3.org/ns/credentials/render-method/summary#"],
+    "vs:term_status": "stable"
+  }, {
+    "@id": "summary:Image",
+    "@type": "rdfs:Class",
+    "rdfs:label": "Image",
+    "rdfs:comment": {
+      "@value": "<div>An icon or image, identified by a URL or a <code>data:</code> URL.</div>",
+      "@type": "http://www.w3.org/1999/02/22-rdf-syntax-ns#HTML"
+    },
+    "rdfs:isDefinedBy": ["https://www.w3.org/TR/vc-render-method/#summary-object", "https://www.w3.org/ns/credentials/render-method/summary#"],
+    "vs:term_status": "stable"
+  }, {
+    "@id": "summary:PointerObject",
+    "@type": "rdfs:Class",
+    "rdfs:label": "Pointer object",
+    "rdfs:comment": {
+      "@value": "<div>The domain of the <code>pointerObject</code> property.</div>",
+      "@type": "http://www.w3.org/1999/02/22-rdf-syntax-ns#HTML"
+    },
+    "rdfs:isDefinedBy": ["https://www.w3.org/TR/vc-render-method/#summary-object", "https://www.w3.org/ns/credentials/render-method/summary#"],
+    "vs:term_status": "stable"
+  }, {
+    "@id": "summary:Theme",
+    "@type": "rdfs:Class",
+    "rdfs:label": "Theme object",
+    "rdfs:isDefinedBy": ["https://www.w3.org/TR/vc-render-method/#summary-object", "https://www.w3.org/ns/credentials/render-method/summary#"],
+    "vs:term_status": "stable"
+  }, {
+    "@id": "summary:Field",
+    "@type": "rdfs:Class",
+    "rdfs:label": "Field object",
+    "rdfs:comment": {
+      "@value": "<div>The domain of the <code>pointerObject</code> property.</div>",
+      "@type": "http://www.w3.org/1999/02/22-rdf-syntax-ns#HTML"
+    },
+    "rdfs:isDefinedBy": "https://www.w3.org/ns/credentials/render-method/summary#",
+    "vs:term_status": "stable"
+  }, {
+    "@id": "https://www.w3.org/ns/credentials/render-method/summary/v1rc1",
+    "@type": "jsonld:Context",
+    "mentions": ["rdfs:label", "sch:description", "sch:name", "summary:Image", "summary:ObjectSummary", "summary:accentColor", "summary:data", "summary:field", "summary:icon", "summary:jsonPointer", "summary:primaryColor", "summary:theme"]
+  }]
+}

@@ -1,0 +1,135 @@
+@prefix summary: <https://www.w3.org/ns/credentials/render-method/summary#> .
+@prefix sch: <https://schema.org/> .
+@prefix dc: <http://purl.org/dc/terms/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix vs: <http://www.w3.org/2003/06/sw-vocab-status/ns#> .
+@prefix schema: <http://schema.org/> .
+@prefix jsonld: <http://www.w3.org/ns/json-ld#> .
+
+# Ontology definition
+summary: a owl:Ontology ;
+    dc:title """Render Method Summary Vocabulary"""@en ;
+    dc:description """RDFS [[rdf-schema]] defined by the [[[?vc-render-method]]] [[?vc-render-method]] specification for the `summary` render suite."""^^rdf:HTML ;
+    rdfs:seeAlso <https://www.w3.org/TR/vc-render-method/> ;
+    dc:date "2026-12-16"^^xsd:date ;
+.
+
+# Property definitions
+summary:icon a rdf:Property, owl:ObjectProperty ;
+    rdfs:domain summary:ObjectSummary ;
+    rdfs:range [ a owl:Class; owl:unionOf (summary:PointerObject summary:Image) ] ;
+    rdfs:label "Icon" ;
+    rdfs:comment """<div>A URL or <code>data:</code> URL of an icon or image to display on an <a href="#ObjectSummary">Object Summary</a>, or a pointer object.</div>"""^^rdf:HTML ;
+    rdfs:isDefinedBy <https://www.w3.org/TR/vc-render-method/#summary-object>, <https://www.w3.org/ns/credentials/render-method/summary#> ;
+    vs:term_status "stable" ;
+.
+
+summary:theme a rdf:Property, owl:ObjectProperty ;
+    rdfs:domain summary:ObjectSummary ;
+    rdfs:range summary:Theme ;
+    rdfs:label "Theme" ;
+    rdfs:comment """<div>The theme of an <a href="#ObjectSummary">Object Summary</a>.</div>"""^^rdf:HTML ;
+    rdfs:isDefinedBy <https://www.w3.org/TR/vc-render-method/#summary-object>, <https://www.w3.org/ns/credentials/render-method/summary#> ;
+    vs:term_status "stable" ;
+.
+
+summary:primaryColor a rdf:Property, owl:DatatypeProperty ;
+    rdfs:domain summary:Theme ;
+    rdfs:range xsd:string ;
+    rdfs:label "Primary color" ;
+    rdfs:comment """<div>The primary color, used for backgrounds and highlights, as an RGB hex string such as "#AABBCC", or a pointer object.</div>"""^^rdf:HTML ;
+    rdfs:isDefinedBy <https://www.w3.org/TR/vc-render-method/#summary-object>, <https://www.w3.org/ns/credentials/render-method/summary#> ;
+    vs:term_status "stable" ;
+.
+
+summary:accentColor a rdf:Property, owl:DatatypeProperty ;
+    rdfs:domain summary:Theme ;
+    rdfs:range xsd:string ;
+    rdfs:label "Accent color" ;
+    rdfs:comment """<div>The accent color, used for highlights and emphasis, as an RGB hex string such as "#AABBCC", or a pointer object.</div>"""^^rdf:HTML ;
+    rdfs:isDefinedBy <https://www.w3.org/TR/vc-render-method/#summary-object>, <https://www.w3.org/ns/credentials/render-method/summary#> ;
+    vs:term_status "stable" ;
+.
+
+summary:field a rdf:Property, owl:ObjectProperty ;
+    rdfs:domain summary:ObjectSummary ;
+    rdfs:range rdf:List ;
+    rdfs:label "Field property" ;
+    rdfs:comment """<div>The ordered fields of an <a href="#ObjectSummary">Object Summary</a>. In JSON-LD the term is an ordered list.</div>"""^^rdf:HTML ;
+    rdfs:isDefinedBy <https://www.w3.org/TR/vc-render-method/#summary-object>, <https://www.w3.org/ns/credentials/render-method/summary#> ;
+    vs:term_status "stable" ;
+.
+
+summary:data a rdf:Property ;
+    rdfs:label "Data" ;
+    rdfs:comment """<div>The value that a field resolved to when the summary was rendered.</div>"""^^rdf:HTML ;
+    rdfs:isDefinedBy <https://www.w3.org/TR/vc-render-method/#summary-object>, <https://www.w3.org/ns/credentials/render-method/summary#> ;
+    vs:term_status "stable" ;
+.
+
+summary:jsonPointer a rdf:Property, owl:DatatypeProperty ;
+    rdfs:domain summary:PointerObject ;
+    rdfs:range xsd:string ;
+    rdfs:label "JSON Pointer" ;
+    rdfs:comment """<div>A JSON Pointer [[RFC6901]] that references a value in the document being summarized.</div>"""^^rdf:HTML ;
+    rdfs:isDefinedBy <https://www.w3.org/TR/vc-render-method/#summary-object>, <https://www.w3.org/ns/credentials/render-method/summary#> ;
+    vs:term_status "stable" ;
+.
+
+# Class definitions
+summary:ObjectSummary a rdfs:Class ;
+    rdfs:label "Object Summary" ;
+    rdfs:comment """<div>A presentation "layer" that provides labels, colors, an icon, and a list of fields for data found in another JSON or JSON-LD document, typically a verifiable credential.</div>"""^^rdf:HTML ;
+    rdfs:isDefinedBy <https://www.w3.org/TR/vc-render-method/#summary-object>, <https://www.w3.org/ns/credentials/render-method/summary#> ;
+    vs:term_status "stable" ;
+.
+
+summary:Image a rdfs:Class ;
+    rdfs:label "Image" ;
+    rdfs:comment """<div>An icon or image, identified by a URL or a <code>data:</code> URL.</div>"""^^rdf:HTML ;
+    rdfs:isDefinedBy <https://www.w3.org/TR/vc-render-method/#summary-object>, <https://www.w3.org/ns/credentials/render-method/summary#> ;
+    vs:term_status "stable" ;
+.
+
+summary:PointerObject a rdfs:Class ;
+    rdfs:label "Pointer object" ;
+    rdfs:comment """<div>The domain of the <code>pointerObject</code> property.</div>"""^^rdf:HTML ;
+    rdfs:isDefinedBy <https://www.w3.org/TR/vc-render-method/#summary-object>, <https://www.w3.org/ns/credentials/render-method/summary#> ;
+    vs:term_status "stable" ;
+.
+
+summary:Theme a rdfs:Class ;
+    rdfs:label "Theme object" ;
+    rdfs:isDefinedBy <https://www.w3.org/TR/vc-render-method/#summary-object>, <https://www.w3.org/ns/credentials/render-method/summary#> ;
+    vs:term_status "stable" ;
+.
+
+summary:Field a rdfs:Class ;
+    rdfs:label "Field object" ;
+    rdfs:comment """<div>The domain of the <code>pointerObject</code> property.</div>"""^^rdf:HTML ;
+    rdfs:isDefinedBy <https://www.w3.org/ns/credentials/render-method/summary#> ;
+    vs:term_status "stable" ;
+.
+
+
+
+# Context files and their mentions
+<https://www.w3.org/ns/credentials/render-method/summary/v1rc1> a jsonld:Context ;
+    schema:mentions
+        rdfs:label,
+        sch:description,
+        sch:name,
+        summary:Image,
+        summary:ObjectSummary,
+        summary:accentColor,
+        summary:data,
+        summary:field,
+        summary:icon,
+        summary:jsonPointer,
+        summary:primaryColor,
+        summary:theme ;
+.
+

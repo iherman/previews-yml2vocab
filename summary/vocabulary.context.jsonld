@@ -1,0 +1,52 @@
+{
+  "@context": {
+    "@protected": true,
+    "Image": "https://www.w3.org/ns/credentials/render-method/summary#Image",
+    "ObjectSummary": {
+      "@context": {
+        "@protected": true,
+        "description": "https://schema.org/description",
+        "field": {
+          "@context": {
+            "@protected": true,
+            "id": "@id",
+            "jsonPointer": {
+              "@id": "https://www.w3.org/ns/credentials/render-method/summary#jsonPointer",
+              "@type": "http://www.w3.org/2001/XMLSchema#string"
+            },
+            "label": "http://www.w3.org/2000/01/rdf-schema#label",
+            "type": "@type"
+          },
+          "@id": "https://www.w3.org/ns/credentials/render-method/summary#field"
+        },
+        "icon": {
+          "@id": "https://www.w3.org/ns/credentials/render-method/summary#icon",
+          "@type": "@id"
+        },
+        "id": "@id",
+        "name": "https://schema.org/name",
+        "theme": {
+          "@context": {
+            "@protected": true,
+            "accentColor": {
+              "@id": "https://www.w3.org/ns/credentials/render-method/summary#accentColor",
+              "@type": "http://www.w3.org/2001/XMLSchema#string"
+            },
+            "id": "@id",
+            "primaryColor": {
+              "@id": "https://www.w3.org/ns/credentials/render-method/summary#primaryColor",
+              "@type": "http://www.w3.org/2001/XMLSchema#string"
+            },
+            "type": "@type"
+          },
+          "@id": "https://www.w3.org/ns/credentials/render-method/summary#theme"
+        },
+        "type": "@type"
+      },
+      "@id": "https://www.w3.org/ns/credentials/render-method/summary#ObjectSummary"
+    },
+    "data": "https://www.w3.org/ns/credentials/render-method/summary#data",
+    "id": "@id",
+    "type": "@type"
+  }
+}

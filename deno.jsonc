@@ -16,6 +16,8 @@
         "jsr-sl"      : "(cd sl; deno run -A jsr:@iherman/yml2vocab/cli -cm)",
         "fd"          : "(cd fd; yml2vocab -cm)",
         "jsr-fd"      : "(cd fd; deno run -A jsr:@iherman/yml2vocab/cli -cm)",
+        "summary"     : "(cd summary; yml2vocab -c)",
+        "jsr-summary" : "(cd fd; deno run -A jsr:@iherman/yml2vocab/cli -c)",
         "vcdm"        : "(cd vcdm; yml2vocab -cm)",
         "jsr-vcdm"    : "(cd vcdm; deno run -A jsr:@iherman/yml2vocab/cli -cm)",
         "refresh-jsr" : "(/bin/rm deno.lock; cd vcdm; deno run --minimum-dependency-age=0 --reload=jsr:@iherman/yml2vocab -A jsr:@iherman/yml2vocab/cli -cm)"
